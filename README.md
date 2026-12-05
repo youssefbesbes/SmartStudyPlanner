@@ -1,83 +1,70 @@
 # Smart Study Planner
 
-Projet de Programmation Orientée Objet (Java SE) — 2e année Licence Business Computing, ISG Tunis, 2026-2027.
+Smart Study Planner transforme les tâches de révision d’un étudiant en séances datées. L’étudiant indique ses échéances, ses créneaux et son plafond quotidien. L’application construit le planning et signale le temps manquant lorsqu’une tâche ne tient pas avant sa date limite.
 
-Réalisé par **Youssef BESBES** et **Yassine AOUADI** (classe 2LNBC6).
+[Rapport du projet (PDF, 15 pages)](rapport/Rapport_POO.pdf) · [Code du planificateur](src/planification/StudyPlanner.java) · [Tests](src/tests/Tests.java)
 
-Application console qui gère les matières, les examens et les tâches d'un étudiant,
-puis génère un planning de révision qui respecte ses disponibilités.
+## Démarrage rapide
 
-## Prérequis
+Depuis la racine du dépôt, avec un JDK 17 ou plus récent (testé avec le JDK 21). Le projet utilise uniquement la bibliothèque standard de Java.
 
-Un JDK (Java 17 ou plus récent, par exemple Microsoft OpenJDK 21). Vérifier avec :
+**Windows PowerShell**
 
-```bash
-javac -version
-```
-
-## Compilation
-
-Se placer dans le dossier `SmartStudyPlanner`, puis :
-
-**Windows (cmd ou PowerShell)** : `javac` sous Windows ne comprend pas `src/*/*.java`,
-on liste donc les packages un par un :
-
-```bash
-javac -d bin src/outils/*.java src/modele/*.java src/gestion/*.java src/planification/*.java src/application/*.java src/tests/*.java
-```
-
-**Linux / macOS** :
-
-```bash
-javac -d bin src/*/*.java
-```
-
-## Exécution
-
-Programme principal (menus) :
-
-```bash
+```powershell
+$sources = (Get-ChildItem src -Recurse -Filter *.java).FullName
+javac -encoding UTF-8 -d bin $sources
 java -cp bin application.Main
 ```
 
-Programme de tests (affiche OK ou ÉCHEC pour chaque scénario) :
+**Linux ou macOS**
 
-```bash
+```sh
+javac -encoding UTF-8 -d bin src/*/*.java
+java -cp bin application.Main
+```
+
+## Essayer le scénario du rapport
+
+1. Au lancement, saisir successivement `5`, `6` et `2027` comme date de travail.
+2. Choisir **8** pour charger les trois matières, leurs examens, les tâches de préparation et les disponibilités.
+3. Ouvrir **5 – Planning de révision**, puis choisir **1** pour générer le planning. Consulter ensuite la semaine à partir du 5 juin.
+
+Avec deux heures disponibles chaque jour, les seize heures de préparation se répartissent ainsi :
+
+| Matière | Score | Séances |
+| --- | ---: | --- |
+| Programmation Java | 63 | Du 5 au 7 juin, de 18 h à 20 h |
+| Algorithmique | 60 | Du 8 au 10 juin, de 18 h à 20 h |
+| Bases de données | 51 | Les 11 et 12 juin, de 18 h à 20 h |
+
+## Comment les séances sont attribuées
+
+Le planificateur classe les tâches non terminées par score décroissant. Le score additionne la priorité (× 10), la difficulté (× 5), le coefficient (× 4) et un bonus d’urgence égal à la partie entière de `30 / (jours restants + 1)`. L’échéance utilisée est celle de la tâche.
+
+Chaque tâche occupe les premiers créneaux libres jusqu’à sa date limite incluse. Une tâche peut être répartie sur plusieurs jours. Par exemple, pour dix heures de travail à réaliser en trois jours de deux heures, l’application réserve six heures et signale les quatre heures manquantes. Les données restent en mémoire pendant la session.
+
+## Fonctionnalités et organisation
+
+| Package | Rôle |
+| --- | --- |
+| [modele](src/modele) | Matières, examens, tâches, disponibilités et séances |
+| [gestion](src/gestion) | Ajout, modification, recherche, suppression et filtres |
+| [planification](src/planification) | Calcul des priorités, génération du planning et suivi de la progression |
+| [application](src/application) | Menus de la console et tableau de bord |
+| [outils](src/outils) | Dates, heures, saisies et comparaison de texte |
+| [tests](src/tests) | Scénarios de vérification exécutables |
+
+## Vérifier le projet
+
+Après compilation, exécuter :
+
+```sh
 java -cp bin tests.Tests
 ```
 
-Démonstration automatique des menus avec une saisie simulée (fichier `entrees_demo.txt`) :
+Résultat attendu : **86 vérifications réussies**. Les scénarios couvrent notamment les dates invalides, les filtres, les chevauchements, le plafond quotidien et les tâches impossibles à terminer à temps.
 
-```bash
-java -cp bin application.Main < entrees_demo.txt
-```
+## Auteurs
 
-Dans PowerShell, la redirection `<` n'existe pas ; utiliser :
-
-```bash
-cmd /c "java -cp bin application.Main < entrees_demo.txt"
-```
-
-## Conseil pour la démonstration
-
-Au lancement, taper `5`, `6`, `2027` comme date du jour, puis choisir `8` (charger l'exemple de l'énoncé)
-et `5` puis `1` (générer le planning). On retrouve le scénario de l'énoncé :
-Java le 10/06, Bases de données le 13/06, Algorithmique le 15/06, 2 heures de révision par jour.
-
-## Si les accents s'affichent mal dans la console Windows
-
-```bash
-chcp 65001
-```
-
-## Organisation du code
-
-```
-src/
-├── outils/          DateSimple, Heure, Clavier (saisie validée), Texte (comparaison de chaînes)
-├── modele/          Subject, Exam, Task, StudySession, Availability
-├── gestion/         GestionMatieres, GestionExamens, GestionTaches
-├── planification/   StudyPlanner (score + algorithme), ProgressTracker
-├── application/     Main (menus), TableauDeBord
-└── tests/           Tests (scénarios de test)
-```
+**Youssef BESBES et Yassine AOUADI** · 2LNBC6 · ISG Tunis  
+Mini-projet de programmation orientée objet, année universitaire 2026–2027.
