@@ -128,8 +128,8 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 
 <!-- ====================== REMERCIEMENTS ====================== -->
 <h2 class="chap"><span>Avant-propos</span>Remerciements</h2>
-<p>Je remercie M. Walid Bayounes pour le cours de Programmation Orientée Objet, et Mme Eya Ben Dhief pour les séances de TP. Leurs explications et les exercices des séries de TD et de TP (Point, Livre et Bibliothèque, Etudiant et UneClasse, Rationnel) m'ont donné les bases nécessaires pour réaliser ce projet.</p>
-<p>Je remercie aussi l'Institut Supérieur de Gestion de Tunis, qui nous donne l'occasion de mettre en pratique ce que nous apprenons à travers des projets concrets.</p>
+<p>Nous remercions M. Walid Bayounes pour le cours de Programmation Orientée Objet, et Mme Eya Ben Dhief pour les séances de TP. Leurs explications et les exercices des séries de TD et de TP (Point, Livre et Bibliothèque, Etudiant et UneClasse, Rationnel) nous ont donné les bases nécessaires pour réaliser ce projet.</p>
+<p>Nous remercions aussi l'Institut Supérieur de Gestion de Tunis, qui nous donne l'occasion de mettre en pratique ce que nous apprenons à travers des projets concrets.</p>
 
 <!-- ====================== SOMMAIRE ====================== -->
 <h2 class="chap"><span>Plan du rapport</span>Sommaire</h2>
@@ -154,13 +154,12 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
   <li class="sub"><span class="t">4.2 Toutes les classes et méthodes</span><span class="p">P_42</span></li>
   <li class="sub"><span class="t">4.3 Autres notions utilisées</span><span class="p">P_43</span></li>
   <li class="ch"><span class="t">Conclusion générale</span><span class="p">P_CONCL</span></li>
-  <li class="ch"><span class="t">Références</span><span class="p">P_REF</span></li>
 </ul>
 
 <!-- ====================== INTRODUCTION ====================== -->
 <h2 class="chap"><span>Introduction</span>Introduction générale</h2>
 <p class="chapeau">Un étudiant doit souvent préparer plusieurs examens, rendre des devoirs et respecter des dates limites différentes en même temps. Sans organisation, il révise au hasard et découvre trop tard qu'il n'a plus le temps de tout faire.</p>
-<p>Pour ce mini-projet, j'ai réalisé <b>Smart Study Planner</b>, une application Java en mode console. Elle aide l'étudiant à enregistrer ses matières, ses examens et ses tâches, puis elle lui propose un <b>planning de révision</b> qui respecte le temps dont il dispose chaque jour.</p>
+<p>Pour ce mini-projet, nous avons réalisé <b>Smart Study Planner</b>, une application Java en mode console. Elle aide l'étudiant à enregistrer ses matières, ses examens et ses tâches, puis elle lui propose un <b>planning de révision</b> qui respecte le temps dont il dispose chaque jour.</p>
 <p>Le but du projet est d'appliquer les notions du cours de Programmation Orientée Objet : classes et objets, encapsulation, constructeurs, attributs statiques, composition entre classes, collections <code>ArrayList</code> et organisation du code en packages.</p>
 <p>Les grandes fonctionnalités de l'application sont :</p>
 <ul>
@@ -170,16 +169,16 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
   <li>la saisie des <b>disponibilités</b> de l'étudiant et la <b>génération du planning</b> de révision ;</li>
   <li>le <b>suivi de la progression</b> et un <b>tableau de bord</b> (les deux extensions proposées par l'énoncé).</li>
 </ul>
-<p>Le rapport suit quatre chapitres. Le chapitre 1 présente le sujet et ce qui était demandé. Le chapitre 2 décrit la conception : le diagramme de classes, le rôle de chaque classe et l'algorithme de planification. Le chapitre 3 montre le programme en fonctionnement, avec des captures du vrai programme. Le chapitre 4 explique les notions de POO que j'ai utilisées.</p>
+<p>Le rapport suit quatre chapitres. Le chapitre 1 présente le sujet et ce qui était demandé. Le chapitre 2 décrit la conception : le diagramme de classes, le rôle de chaque classe et l'algorithme de planification. Le chapitre 3 montre le programme en fonctionnement, avec des captures du vrai programme. Le chapitre 4 explique les notions de POO que nous avons utilisées.</p>
 <div class="encadre"><p><b>Code source :</b> le projet complet est publié sur <a href="https://github.com/youssefbesbes/SmartStudyPlanner">https://github.com/youssefbesbes/SmartStudyPlanner</a>. Il se compile en ligne de commande avec <code>javac</code>, sans IDE (voir le fichier <code>README.md</code>).</p></div>
 
 <!-- ====================== CHAPITRE 1 ====================== -->
 <h2 class="chap"><span>Chapitre 1</span>Présentation du projet</h2>
-<p class="chapeau">Ce chapitre présente le sujet du projet, la liste de ce que l'énoncé demandait, et la façon dont j'ai organisé les fichiers.</p>
+<p class="chapeau">Ce chapitre présente le sujet du projet, la liste de ce que l'énoncé demandait, et la façon dont nous avons organisé les fichiers.</p>
 
 <h3><span class="num">1.1</span>Contexte et sujet</h3>
 <p>L'énoncé demande une application qui aide un étudiant à organiser son travail universitaire : gérer ses matières, ses examens et ses tâches, puis générer un planning de révision adapté à ses priorités et à son temps disponible. Le cœur du projet est l'<b>algorithme de planification</b>.</p>
-<p>L'énoncé donne un exemple que mon programme doit savoir traiter :</p>
+<p>L'énoncé donne un exemple que notre programme doit savoir traiter :</p>
 <table>
   <thead><tr><th>Matière</th><th>Date de l'examen</th><th>Difficulté</th><th>Coefficient</th></tr></thead>
   <tbody>
@@ -189,11 +188,11 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
   </tbody>
 </table>
 <p>L'étudiant dispose de deux heures de révision par jour. Le système doit répartir les séances en tenant compte des échéances, des difficultés et des coefficients, sans dépasser le temps disponible.</p>
-<p>J'ai ajouté quelques éléments qui ne sont pas obligatoires mais qui rendent le programme plus pratique : l'option 8 du menu charge directement l'exemple de l'énoncé, et le programme <code>Tests</code> vérifie automatiquement toutes les fonctionnalités (86 vérifications).</p>
+<p>Nous avons ajouté quelques éléments qui ne sont pas obligatoires mais qui rendent le programme plus pratique : l'option 8 du menu charge directement l'exemple de l'énoncé, et le programme <code>Tests</code> vérifie automatiquement toutes les fonctionnalités (86 vérifications).</p>
 
 <h3><span class="num">1.2</span>Ce qui était demandé</h3>
 <table>
-  <thead><tr><th style="width:42%">Consigne de l'énoncé</th><th>Dans mon projet</th></tr></thead>
+  <thead><tr><th style="width:42%">Consigne de l'énoncé</th><th>Dans notre projet</th></tr></thead>
   <tbody>
     <tr><td>Ajouter, modifier, supprimer, consulter et rechercher une matière</td><td><span class="check">✓</span> classe <code>GestionMatieres</code> et menu « Matières » ; recherche par nom</td></tr>
     <tr><td>Chaque matière identifiée de manière unique</td><td><span class="check">✓</span> identifiant généré par un compteur <code>static</code> dans <code>Subject</code></td></tr>
@@ -217,7 +216,7 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 </table>
 
 <h3><span class="num">1.3</span>Organisation des fichiers</h3>
-<p>J'ai mis une classe par fichier et j'ai regroupé les fichiers en packages selon leur rôle, comme on l'a vu dans le support de syntaxe de base (<code>package</code> et <code>import</code>).</p>
+<p>Nous avons mis une classe par fichier et nous avons regroupé les fichiers en packages selon leur rôle, comme on l'a vu dans le support de syntaxe de base (<code>package</code> et <code>import</code>).</p>
 <p>Cette séparation permet de trouver vite une classe : tout ce qui concerne les dates est dans <code>outils</code>, les objets du sujet sont dans <code>modele</code>, les listes dans <code>gestion</code>, et seul <code>Main</code> parle à l'utilisateur à travers les menus.</p>
 <table>
   <thead><tr><th style="width:36%">Fichier</th><th>Rôle</th></tr></thead>
@@ -245,7 +244,7 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 
 <!-- ====================== CHAPITRE 2 ====================== -->
 <h2 class="chap"><span>Chapitre 2</span>Conception</h2>
-<p class="chapeau">Avant d'écrire le code, j'ai défini les classes, leurs attributs, leurs méthodes et leurs relations. J'ai gardé les noms de classes proposés par l'énoncé (<code>Subject</code>, <code>Exam</code>, <code>Task</code>, <code>StudySession</code>, <code>Availability</code>, <code>StudyPlanner</code>, <code>ProgressTracker</code>) et j'ai écrit les attributs et les méthodes en français.</p>
+<p class="chapeau">Avant d'écrire le code, nous avons défini les classes, leurs attributs, leurs méthodes et leurs relations. Nous avons gardé les noms de classes proposés par l'énoncé (<code>Subject</code>, <code>Exam</code>, <code>Task</code>, <code>StudySession</code>, <code>Availability</code>, <code>StudyPlanner</code>, <code>ProgressTracker</code>) et nous avons écrit les attributs et les méthodes en français.</p>
 
 <h3><span class="num">2.1</span>Diagramme de classes</h3>
 <figure><img src="captures/diagramme-classes.svg" alt="Diagramme de classes" style="border:none"><figcaption>Figure 1 — Diagramme de classes du Smart Study Planner (les accesseurs get/set ne sont pas tous affichés)</figcaption></figure>
@@ -276,7 +275,7 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 </table>
 
 <h3><span class="num">2.3</span>Relations entre les classes</h3>
-<p>Le cours présente la <b>composition</b> (ou agrégation) : les objets d'une classe sont les composants d'une autre classe, comme un Cercle composé d'un Point. C'est la seule relation entre classes que j'ai utilisée.</p>
+<p>Le cours présente la <b>composition</b> (ou agrégation) : les objets d'une classe sont les composants d'une autre classe, comme un Cercle composé d'un Point. C'est la seule relation entre classes que nous avons utilisée.</p>
 <table>
   <thead><tr><th style="width:22%">Relation</th><th style="width:24%">Classes concernées</th><th style="width:17%">Type</th><th>Explication</th></tr></thead>
   <tbody>
@@ -290,10 +289,10 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
     <tr><td>Le planificateur lit les disponibilités</td><td><code>StudyPlanner</code> → <code>Availability</code></td><td>Agrégation</td><td>Il garde une référence vers les disponibilités saisies par l'étudiant</td></tr>
   </tbody>
 </table>
-<div class="encadre"><p><b>Pas d'héritage :</b> l'énoncé dit « héritage si nécessaire ». Aucune de mes classes n'est un cas particulier d'une autre, et le chapitre sur l'héritage n'était pas encore traité en cours. Je n'ai donc pas utilisé l'héritage.</p></div>
+<div class="encadre"><p><b>Pas d'héritage :</b> l'énoncé dit « héritage si nécessaire ». Aucune de nos classes n'est un cas particulier d'une autre, et le chapitre sur l'héritage n'était pas encore traité en cours. Nous n'avons donc pas utilisé l'héritage.</p></div>
 
 <h3><span class="num">2.4</span>L'algorithme de planification</h3>
-<p>L'algorithme suit les 6 étapes de l'énoncé. Je l'ai écrit dans la méthode <code>genererPlanning</code> de <code>StudyPlanner</code>.</p>
+<p>L'algorithme suit les 6 étapes de l'énoncé. Nous l'avons écrit dans la méthode <code>genererPlanning</code> de <code>StudyPlanner</code>.</p>
 <pre>genererPlanning(taches) :
     // Étape 1 : garder les tâches qui ne sont pas terminées
     ordre &lt;- toutes les tâches dont l'état n'est pas TERMINEE
@@ -316,20 +315,20 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 
 <h4>La formule du score</h4>
 <pre>score = 10 × priorité + 5 × difficulté + 4 × coefficient + 30 / (joursRestants + 1)</pre>
-<p>Le calcul se fait en entiers (division entière). <code>joursRestants</code> est le nombre de jours entre aujourd'hui et la date limite de la tâche. S'il est négatif, je le remplace par 0.</p>
+<p>Le calcul se fait en entiers (division entière). <code>joursRestants</code> est le nombre de jours entre aujourd'hui et la date limite de la tâche. S'il est négatif, nous le remplaçons par 0.</p>
 <table>
   <thead><tr><th style="width:24%">Terme</th><th style="width:22%">Valeurs possibles</th><th>Pourquoi</th></tr></thead>
   <tbody>
-    <tr><td>10 × priorité</td><td>10, 20 ou 30</td><td>C'est l'étudiant lui-même qui choisit la priorité, je lui donne donc le poids le plus fort.</td></tr>
+    <tr><td>10 × priorité</td><td>10, 20 ou 30</td><td>C'est l'étudiant lui-même qui choisit la priorité, nous lui donnons donc le poids le plus fort.</td></tr>
     <tr><td>5 × difficulté</td><td>5, 10 ou 15</td><td>Une matière difficile demande plus de travail.</td></tr>
     <tr><td>4 × coefficient</td><td>4 à 40</td><td>Une matière à fort coefficient compte plus dans la moyenne.</td></tr>
     <tr><td>30 / (jours + 1)</td><td>30, 15, 10, 7, 6, 5…</td><td>L'urgence : très forte quand l'échéance est proche, puis elle diminue vite. Le « + 1 » évite une division par zéro le jour même.</td></tr>
   </tbody>
 </table>
-<p>J'ai choisi ces poids pour qu'une tâche dont l'échéance est demain ou aujourd'hui passe avant les autres : son terme d'urgence (15 ou 30 points) peut compenser une différence de priorité ou de coefficient. Une tâche lointaine, elle, est surtout classée par sa priorité, sa difficulté et son coefficient.</p>
+<p>Nous avons choisi ces poids pour qu'une tâche dont l'échéance est demain ou aujourd'hui passe avant les autres : son terme d'urgence (15 ou 30 points) peut compenser une différence de priorité ou de coefficient. Une tâche lointaine, elle, est surtout classée par sa priorité, sa difficulté et son coefficient.</p>
 
 <h4>Calcul à la main sur l'exemple de l'énoncé</h4>
-<p>Je prends comme date du jour le <b>05/06/2027</b>. Je crée une tâche « préparer l'examen » de priorité haute (3) par matière, à terminer la veille de l'examen. L'étudiant révise de 18:00 à 21:00, avec au plus 2 heures par jour.</p>
+<p>Nous prenons comme date du jour le <b>05/06/2027</b>. Nous créons une tâche « préparer l'examen » de priorité haute (3) par matière, à terminer la veille de l'examen. L'étudiant révise de 18:00 à 21:00, avec au plus 2 heures par jour.</p>
 <table>
   <thead><tr><th style="width:30%">Tâche</th><th style="width:13%">Limite</th><th style="width:10%">Jours</th><th>Calcul</th><th style="width:9%">Score</th></tr></thead>
   <tbody>
@@ -376,24 +375,24 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 
 <h3><span class="num">3.2</span>Scénarios d'utilisation</h3>
 <h4>Ajouter puis rechercher une matière</h4>
-<p>J'ajoute la matière « Anglais », puis je la recherche en tapant son nom en minuscules : la recherche ne tient pas compte des majuscules. La matière reçoit automatiquement l'identifiant 1.</p>
+<p>Nous ajoutons la matière « Anglais », puis nous la recherchons en tapant son nom en minuscules : la recherche ne tient pas compte des majuscules. La matière reçoit automatiquement l'identifiant 1.</p>
 <figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/05-matiere.png" alt="Ajout et recherche d'une matière"><figcaption>Figure 3 — Ajout, recherche et affichage d'une matière (les menus réaffichés sont raccourcis en gris)</figcaption></figure>
 <h4>Générer le planning de l'exemple de l'énoncé</h4>
-<p>Avec la date du 05/06/2027, je charge l'exemple (option 8) puis je génère le planning. Le programme affiche l'ordre des tâches avec leur score : on retrouve exactement les scores calculés à la main en 2.4.</p>
+<p>Avec la date du 05/06/2027, nous chargeons l'exemple (option 8) puis nous générons le planning. Le programme affiche l'ordre des tâches avec leur score : on retrouve exactement les scores calculés à la main en 2.4.</p>
 <figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/03-score.png" alt="Génération du planning"><figcaption>Figure 4 — Génération du planning : ordre des tâches et scores</figcaption></figure>
-<p>J'affiche ensuite le planning de la semaine qui commence le 05/06/2027. Chaque jour a une séance de 2 heures, de 18:00 à 20:00.</p>
+<p>Nous affichons ensuite le planning de la semaine qui commence le 05/06/2027. Chaque jour a une séance de 2 heures, de 18:00 à 20:00.</p>
 <figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/04-semaine.png" alt="Planning de la semaine"><figcaption>Figure 5 — Planning de la semaine</figcaption></figure>
 <h4>Suivre sa progression et consulter le tableau de bord</h4>
-<p>Je marque la tâche de Java comme terminée, puis j'ouvre le suivi de la progression et le tableau de bord.</p>
+<p>Nous marquons la tâche de Java comme terminée, puis nous ouvrons le suivi de la progression et le tableau de bord.</p>
 <figure style="width:70%;margin-left:auto;margin-right:auto"><img src="captures/10-progression.png" alt="Suivi de la progression"><figcaption>Figure 6 — Suivi de la progression : 1 tâche terminée sur 3, soit 33 %</figcaption></figure>
 <figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/11-tableau-de-bord.png" alt="Tableau de bord"><figcaption>Figure 7 — Tableau de bord</figcaption></figure>
 
 <h3><span class="num">3.3</span>Gestion des erreurs</h3>
-<p>Le programme ne doit jamais accepter une donnée incohérente. Les exceptions (<code>try</code> / <code>catch</code>) ne sont pas au programme du cours : j'ai donc fait les vérifications avec des méthodes qui renvoient un <code>boolean</code>, comme <code>ajoutLivre</code> dans la série de TD2. Pendant la saisie, une boucle <code>do … while</code> redemande la valeur tant qu'elle est invalide.</p>
+<p>Le programme ne doit jamais accepter une donnée incohérente. Les exceptions (<code>try</code> / <code>catch</code>) ne sont pas au programme du cours : nous avons donc fait les vérifications avec des méthodes qui renvoient un <code>boolean</code>, comme <code>ajoutLivre</code> dans la série de TD2. Pendant la saisie, une boucle <code>do … while</code> redemande la valeur tant qu'elle est invalide.</p>
 <figure style="width:80%;margin-left:auto;margin-right:auto"><img src="captures/06-erreurs-dates.png" alt="Erreurs de saisie"><figcaption>Figure 8 — Saisie d'un texte à la place d'un nombre, puis du 31/04 et du 29/02/2027 : la valeur est redemandée</figcaption></figure>
 <figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/07-refus-matiere.png" alt="Refus d'ajout et de suppression"><figcaption>Figure 9 — Matière en double refusée, suppression d'une matière utilisée refusée</figcaption></figure>
 <figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/08-refus-examen.png" alt="Examen dans le passé"><figcaption>Figure 10 — Examen placé dans le passé (01/06/2027 alors qu'on est le 05/06/2027) : ajout refusé</figcaption></figure>
-<p>Le cas le plus important pour l'algorithme est la tâche trop longue. J'ajoute un « Projet Java » de 10 heures à rendre le 07/06/2027 : avec 2 heures par jour, il ne reste que 6 heures avant l'échéance. Le programme le signale, avec le temps planifié et le temps manquant.</p>
+<p>Le cas le plus important pour l'algorithme est la tâche trop longue. Nous ajoutons un « Projet Java » de 10 heures à rendre le 07/06/2027 : avec 2 heures par jour, il ne reste que 6 heures avant l'échéance. Le programme le signale, avec le temps planifié et le temps manquant.</p>
 <figure style="width:92%;margin-left:auto;margin-right:auto"><img src="captures/09-impossible.png" alt="Tâches impossibles"><figcaption>Figure 11 — Tâches impossibles à planifier avant leur échéance</figcaption></figure>
 <table>
   <thead><tr><th style="width:30%">Cas d'erreur</th><th style="width:30%">Méthode qui le détecte</th><th>Message affiché</th></tr></thead>
@@ -412,7 +411,7 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 </table>
 
 <h3><span class="num">3.4</span>Tests et publication</h3>
-<p>JUnit n'a pas été vu en cours. J'ai donc écrit une classe <code>Tests</code> avec un <code>main</code> qui exécute des scénarios et affiche <b>OK</b> ou <b>ÉCHEC</b> pour chacun, grâce à une méthode <code>verifier(nom, condition)</code>. Le programme fait 86 vérifications, et toutes donnent OK.</p>
+<p>JUnit n'a pas été vu en cours. Nous avons donc écrit une classe <code>Tests</code> avec un <code>main</code> qui exécute des scénarios et affiche <b>OK</b> ou <b>ÉCHEC</b> pour chacun, grâce à une méthode <code>verifier(nom, condition)</code>. Le programme fait 86 vérifications, et toutes donnent OK.</p>
 <table>
   <thead><tr><th style="width:24%">Groupe de tests</th><th>Ce qui est vérifié</th></tr></thead>
   <tbody>
@@ -428,22 +427,22 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 </table>
 <figure style="width:66%;margin-left:auto;margin-right:auto"><img src="captures/12-tests-debut.png" alt="Début des tests"><figcaption>Figure 12 — Début du programme de tests : dates et heures</figcaption></figure>
 <figure style="width:66%;margin-left:auto;margin-right:auto"><img src="captures/13-tests-scenario.png" alt="Tests du scénario"><figcaption>Figure 13 — Tests du scénario de l'énoncé, de la tâche impossible et de la progression : 86 OK, 0 ÉCHEC</figcaption></figure>
-<p>J'ai aussi testé les menus en redirigeant un fichier de saisies (<code>entrees_demo.txt</code>) vers le programme, et j'ai vérifié que le projet compile sans erreur ni avertissement avec <code>javac</code>.</p>
+<p>Nous avons aussi testé les menus en redirigeant un fichier de saisies (<code>entrees_demo.txt</code>) vers le programme, et nous avons vérifié que le projet compile sans erreur ni avertissement avec <code>javac</code>.</p>
 <h4>Publication du code</h4>
-<p>J'ai publié le code sur GitHub en suivant ces étapes :</p>
+<p>Nous avons publié le code sur GitHub en suivant ces étapes :</p>
 <ol>
   <li><code>git init</code> dans le dossier du projet, avec un fichier <code>.gitignore</code> qui exclut le dossier <code>bin/</code> (les fichiers <code>.class</code> compilés) ;</li>
   <li><code>git add</code> puis <code>git commit</code> pour enregistrer une première version ;</li>
-  <li>connexion à mon compte avec <code>gh auth login</code> (GitHub CLI) ;</li>
+  <li>connexion au compte GitHub avec <code>gh auth login</code> (GitHub CLI) ;</li>
   <li><code>gh repo create</code> pour créer le dépôt public et envoyer le code (<code>push</code>) : <a href="https://github.com/youssefbesbes/SmartStudyPlanner">https://github.com/youssefbesbes/SmartStudyPlanner</a>.</li>
 </ol>
 
 <!-- ====================== CHAPITRE 4 ====================== -->
 <h2 class="chap"><span>Chapitre 4</span>Les notions de POO utilisées</h2>
-<p class="chapeau">Ce chapitre reprend les notions du cours que j'ai utilisées dans le code. Je n'ai utilisé ni l'héritage ni le polymorphisme : ces notions ne sont pas encore traitées dans le cours, et aucune de mes classes n'en avait besoin.</p>
+<p class="chapeau">Ce chapitre reprend les notions du cours que nous avons utilisées dans le code. Nous n'avons utilisé ni l'héritage ni le polymorphisme : ces notions ne sont pas encore traitées dans le cours, et aucune de nos classes n'en avait besoin.</p>
 
 <h3><span class="num">4.1</span>Encapsulation</h3>
-<p>L'encapsulation interdit d'agir directement sur les données d'un objet : on passe par ses méthodes. Dans toutes mes classes, les attributs sont <code>private</code> et les méthodes sont <code>public</code>.</p>
+<p>L'encapsulation interdit d'agir directement sur les données d'un objet : on passe par ses méthodes. Dans toutes nos classes, les attributs sont <code>private</code> et les méthodes sont <code>public</code>.</p>
 <table>
   <thead><tr><th style="width:18%">Classe</th><th style="width:36%">Attributs privés</th><th>Accesseurs</th></tr></thead>
   <tbody>
@@ -562,11 +561,11 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 
 <!-- ====================== CONCLUSION ====================== -->
 <h2 class="chap"><span>Bilan</span>Conclusion générale</h2>
-<p class="chapeau">J'ai réalisé une application Java complète qui gère les matières, les examens et les tâches d'un étudiant, et qui génère un planning de révision respectant son temps disponible. Toutes les fonctionnalités de l'énoncé et les deux extensions proposées sont faites, et les 86 tests passent.</p>
-<h4>Ce que j'ai appris</h4>
+<p class="chapeau">Nous avons réalisé une application Java complète qui gère les matières, les examens et les tâches d'un étudiant, et qui génère un planning de révision respectant son temps disponible. Toutes les fonctionnalités de l'énoncé et les deux extensions proposées sont faites, et les 86 tests passent.</p>
+<h4>Ce que nous avons appris</h4>
 <ul>
   <li>Découper un problème en classes qui ont chacune un seul rôle, et les relier par composition.</li>
-  <li>Écrire mes propres classes <code>DateSimple</code> et <code>Heure</code>, avec les années bissextiles et le calcul du jour de la semaine.</li>
+  <li>Écrire nos propres classes <code>DateSimple</code> et <code>Heure</code>, avec les années bissextiles et le calcul du jour de la semaine.</li>
   <li>Utiliser <code>ArrayList</code> avec les génériques à la place des tableaux de taille fixe.</li>
   <li>Écrire un algorithme de planification et le vérifier par des tests, sans JUnit.</li>
 </ul>
@@ -574,36 +573,15 @@ figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: cent
 <ul>
   <li>Le calcul des dates : passer d'un mois à l'autre, d'une année à l'autre, et gérer le 29 février.</li>
   <li>L'algorithme : éviter les chevauchements de séances et ne jamais dépasser le maximum quotidien.</li>
-  <li>Rester dans le niveau du cours : sans exceptions, j'ai dû vérifier chaque saisie avec des méthodes qui renvoient un <code>boolean</code>.</li>
+  <li>Rester dans le niveau du cours : sans exceptions, nous avons dû vérifier chaque saisie avec des méthodes qui renvoient un <code>boolean</code>.</li>
 </ul>
 <h4>Améliorations possibles</h4>
 <ul>
-  <li>Répartir les matières de façon alternée (par exemple 1 h de Java et 1 h d'Algorithmique le même jour), alors que mon algorithme remplit d'abord les jours les plus proches.</li>
+  <li>Répartir les matières de façon alternée (par exemple 1 h de Java et 1 h d'Algorithmique le même jour), alors que notre algorithme remplit d'abord les jours les plus proches.</li>
   <li>Sauvegarder les données dans un fichier, pour les retrouver au prochain lancement.</li>
   <li>Permettre plusieurs plages horaires dans la même journée.</li>
   <li>Ajouter une interface graphique.</li>
 </ul>
-
-<!-- ====================== RÉFÉRENCES ====================== -->
-<h2 class="chap"><span>Sources</span>Références</h2>
-<h4>Supports du module de Programmation Orientée Objet (ISG Tunis)</h4>
-<ul>
-  <li>Énoncé du projet : <i>Smart Study Planner — Application intelligente de planification des études</i>, 2026-2027.</li>
-  <li>Support de cours : <i>Quelques éléments de base du langage Java</i>.</li>
-  <li>Support de cours : <i>2. Classes &amp; Objets</i> (classe Point, constructeurs, surcharge, <code>this</code>, propriétés statiques, composition).</li>
-  <li>Support de cours : <i>3. Tableaux vs Collections d'objets dans Java</i> (<code>ArrayList</code>, <code>HashSet</code>, génériques).</li>
-  <li>Séries de TD 1, 2 et 3 (TD 2 : Livre et Bibliothèque, Etudiant et UneClasse ; TD 3 : EnsembleStr, Rationnel).</li>
-  <li>Séries de TP 1 et 2 (TP 2 : classe Mot, Point, Triangle, menu Bibliothèque).</li>
-</ul>
-<h4>Outils</h4>
-<ul>
-  <li>Microsoft Build of OpenJDK 21 : compilation avec <code>javac</code> et exécution avec <code>java</code>, en ligne de commande.</li>
-  <li>Git et GitHub (GitHub CLI) pour publier le code.</li>
-  <li>Microsoft Edge pour imprimer ce rapport en PDF.</li>
-</ul>
-<h4>Utilisation de l'IA générative</h4>
-<p>J'ai utilisé un assistant d'IA (Claude, dans Claude Code) pour m'aider à concevoir les classes, écrire le code, les tests et ce rapport. Je lui ai donné les supports du cours et des TD/TP, et je lui ai demandé de rester strictement dans le niveau du cours. J'ai ensuite fait vérifier le code ligne par ligne pour retirer ce qui n'était pas au programme (par exemple <code>equals</code> sur les chaînes, remplacé par la classe <code>Texte</code>). J'ai relu et compris chaque classe pour pouvoir l'expliquer à la soutenance. Exemple de prompt :</p>
-<div class="encadre"><p>« Je dois réaliser le projet Smart Study Planner en Java. Tu dois rester STRICTEMENT dans le niveau du cours : je dois pouvoir expliquer chaque ligne pendant la soutenance. Utilise des classes comme Point ou Livre/Bibliotheque, des attributs private, des constructeurs non paramétré, paramétré et par copie, des méthodes saisir() et afficher(), et un menu au clavier avec Scanner. Commence par me montrer la conception et attends que je valide avant d'écrire le code. »</p></div>
 
 </body>
 </html>
