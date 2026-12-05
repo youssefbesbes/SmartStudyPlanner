@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport — Mini-projet POO — Youssef BESBES</title>
+<style>
+@font-face { font-family: "Plex"; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.0.0/files/ibm-plex-sans-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.0.0/files/ibm-plex-sans-latin-400-italic.woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Plex"; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.0.0/files/ibm-plex-sans-latin-600-normal.woff2"); font-weight: 600; }
+@font-face { font-family: "Plex"; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.0.0/files/ibm-plex-sans-latin-700-normal.woff2"); font-weight: 700; }
+@font-face { font-family: "Plex Mono"; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.0.0/files/ibm-plex-mono-latin-500-normal.woff2"); font-weight: 500; }
+@font-face { font-family: "Syne"; src: url("https://cdn.jsdelivr.net/npm/@fontsource/syne@5.0.0/files/syne-latin-800-normal.woff2"); font-weight: 800; }
+
+@page {
+  size: A4;
+  margin: 17mm 14mm 16mm 14mm;
+  border: 1.2pt solid #04122B;
+  padding: 6mm 6mm 5mm 6mm;
+  @top-left { content: "Mini-projet Programmation Orientée Objet"; font: 8.5pt "Plex", Arial, sans-serif; color: #6b7c93; }
+  @top-right { content: "Smart Study Planner"; font: 8.5pt "Plex", Arial, sans-serif; color: #6b7c93; }
+  @bottom-left { content: "ISG Tunis — 2026/2027"; font: 8.5pt "Plex", Arial, sans-serif; color: #6b7c93; }
+  @bottom-right { content: counter(page); font: 600 9pt "Plex", Arial, sans-serif; color: #0F52BA; }
+}
+@page couverture {
+  margin: 0; border: none; padding: 0;
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Plex", Arial, sans-serif; font-size: 10.5pt; line-height: 1.6; color: #14233c; }
+
+/* ---------- Couverture ---------- */
+.couverture { page: couverture; height: 297mm; position: relative; overflow: hidden; break-after: page; }
+.cv-haut { display: flex; justify-content: space-between; align-items: center; padding: 18mm 20mm 0; }
+.cv-haut img { height: 22mm; }
+.cv-haut .univ { text-align: right; font-size: 9.5pt; line-height: 1.4; color: #14233c; }
+.cv-haut .univ b { display: block; font-size: 10.5pt; color: #0F52BA; }
+.cv-filet { margin: 9mm 20mm 0; border: 0; border-top: 1.5px solid #14233c; }
+.cv-type { margin: 26mm 20mm 0; font-family: "Plex Mono", monospace; font-size: 10pt; letter-spacing: 3px; text-transform: uppercase; color: #0F52BA; }
+.cv-matiere { margin: 3mm 20mm 0; font-size: 12pt; color: #3d4f6b; }
+.cv-bloc { margin: 10mm 0 0; background: #04122B; color: #fff; padding: 14mm 20mm 13mm; border-left: 9mm solid #00F0A8; }
+.cv-bloc h1 { margin: 0; font-family: "Syne", Arial, sans-serif; font-weight: 800; font-size: 29pt; line-height: 1.12; letter-spacing: -0.5px; }
+.cv-bloc p { margin: 5mm 0 0; font-size: 12.5pt; color: #b9cce4; }
+.cv-infos { display: flex; gap: 12mm; margin: 18mm 20mm 0; }
+.cv-infos div { flex: 1; border-top: 3px solid #0F52BA; padding-top: 4mm; }
+.cv-infos h3 { margin: 0 0 2mm; font-family: "Plex Mono", monospace; font-weight: 500; font-size: 8.5pt; letter-spacing: 2px; text-transform: uppercase; color: #0077BE; }
+.cv-infos p { margin: 0; font-size: 11pt; line-height: 1.55; }
+.cv-infos .nom { font-weight: 700; font-size: 13pt; }
+.cv-lien { margin: 12mm 20mm 0; font-size: 10pt; color: #3d4f6b; }
+.cv-lien a { color: #0F52BA; font-weight: 600; text-decoration: none; }
+.cv-bas { position: absolute; left: 0; right: 0; bottom: 0; background: #0F52BA; color: #fff; padding: 7mm 20mm; display: flex; justify-content: space-between; font-size: 10.5pt; }
+.cv-bas b { color: #00F0A8; font-weight: 600; }
+
+/* ---------- Pages ---------- */
+h2.chap { break-before: page; margin: 0 0 8mm; padding-bottom: 4mm; border-bottom: 2px solid #14233c; font-family: "Syne", Arial, sans-serif; font-weight: 800; font-size: 21pt; line-height: 1.15; color: #04122B; }
+h2.chap span { display: block; font-family: "Plex Mono", monospace; font-weight: 500; font-size: 9pt; letter-spacing: 3px; text-transform: uppercase; color: #0F52BA; margin-bottom: 2mm; }
+h3 { font-size: 13pt; color: #0F52BA; margin: 7mm 0 2.5mm; break-after: avoid; }
+h3 .num { color: #00a877; margin-right: 2mm; }
+h4 { font-size: 11pt; margin: 5mm 0 2mm; color: #04122B; break-after: avoid; }
+p { margin: 0 0 3mm; text-align: justify; }
+ul, ol { margin: 0 0 3.5mm; padding-left: 6mm; }
+li { margin-bottom: 1.2mm; }
+code { font-family: "Plex Mono", monospace; font-size: 9pt; background: #eaf1fa; color: #0b3d8c; padding: 0.3mm 1.4mm; border-radius: 2px; }
+pre { font-family: "Plex Mono", monospace; font-size: 8.8pt; background: #04122B; color: #e6f0fb; padding: 4mm 5mm; border-left: 4px solid #00F0A8; white-space: pre-wrap; break-inside: avoid; margin: 3mm 0 5mm; }
+a { color: #0F52BA; }
+.chapeau { font-size: 11.5pt; color: #04122B; border-left: 3px solid #00F0A8; padding-left: 4mm; }
+
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9.5pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: #04122B; color: #fff; text-align: left; font-weight: 600; padding: 2.2mm 3mm; }
+td { border-bottom: 1px solid #d3deec; padding: 2.2mm 3mm; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f3f7fc; }
+td:first-child { font-weight: 600; color: #04122B; }
+
+figure { margin: 4mm 0 6mm; break-inside: avoid; }
+figure img { width: 100%; display: block; border: 1px solid #14233c; }
+figcaption { font-size: 8.8pt; color: #4f6280; margin-top: 2mm; text-align: center; font-style: italic; }
+.encadre { background: #eef4fb; border-left: 4px solid #0F52BA; padding: 4mm 5mm; margin: 4mm 0 5mm; break-inside: avoid; }
+.encadre p:last-child { margin-bottom: 0; }
+
+/* Sommaire */
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; align-items: baseline; margin: 0; padding: 1.7mm 0; border-bottom: 1px dotted #b8c7da; }
+.toc li.ch { font-weight: 700; color: #04122B; padding-top: 3mm; }
+.toc li.sub { padding-left: 8mm; font-size: 10pt; color: #33465f; }
+.toc li .t { flex: 1; }
+.toc li .p { font-family: "Plex Mono", monospace; color: #0F52BA; }
+
+.check { color: #00a877; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ====================== COUVERTURE ====================== -->
+<section class="couverture">
+  <div class="cv-haut">
+    <img src="logo-isg.svg" alt="Logo ISG Tunis">
+    <div class="univ"><b>Université de Tunis</b>Institut Supérieur de Gestion de Tunis<br>Licence 2LNBC</div>
+  </div>
+  <hr class="cv-filet">
+  <p class="cv-type">Rapport de mini-projet</p>
+  <p class="cv-matiere">Programmation Orientée Objet — Java</p>
+  <div class="cv-bloc">
+    <h1>Smart Study Planner</h1>
+    <p>Conception et réalisation d'une application orientée objet</p>
+  </div>
+  <div class="cv-infos">
+    <div>
+      <h3>Réalisé par</h3>
+      <p class="nom">Youssef BESBES</p>
+      <p>Classe : 2LNBC6<br>youssif.besbes@gmail.com</p>
+    </div>
+    <div>
+      <h3>Enseignants</h3>
+      <p class="nom">M. Walid Bayounes</p>
+      <p>Cours de Programmation Orientée Objet</p>
+      <p class="nom" style="margin-top:2mm">Mme Eya Ben Dhief</p>
+      <p>Séances de TP</p>
+    </div>
+  </div>
+  <p class="cv-lien">Code source : <a href="LIEN_GITHUB">LIEN_GITHUB</a> &nbsp;·&nbsp; Date de remise : DATE_REMISE</p>
+  <div class="cv-bas"><span>Année universitaire <b>2026 – 2027</b></span><span>ISG Tunis</span></div>
+</section>
+
+<!-- ====================== REMERCIEMENTS ====================== -->
+<h2 class="chap"><span>Avant-propos</span>Remerciements</h2>
+<p>Je remercie M. Walid Bayounes pour le cours de Programmation Orientée Objet, et Mme Eya Ben Dhief pour les séances de TP. Leurs explications et les exercices des séries de TD et de TP (Point, Livre et Bibliothèque, Etudiant et UneClasse, Rationnel) m'ont donné les bases nécessaires pour réaliser ce projet.</p>
+<p>Je remercie aussi l'Institut Supérieur de Gestion de Tunis, qui nous donne l'occasion de mettre en pratique ce que nous apprenons à travers des projets concrets.</p>
+
+<!-- ====================== SOMMAIRE ====================== -->
+<h2 class="chap"><span>Plan du rapport</span>Sommaire</h2>
+<ul class="toc">
+  <li class="ch"><span class="t">Introduction générale</span><span class="p">P_INTRO</span></li>
+  <li class="ch"><span class="t">Chapitre 1 — Présentation du projet</span><span class="p">P_C1</span></li>
+  <li class="sub"><span class="t">1.1 Contexte et sujet</span><span class="p">P_11</span></li>
+  <li class="sub"><span class="t">1.2 Ce qui était demandé</span><span class="p">P_12</span></li>
+  <li class="sub"><span class="t">1.3 Organisation des fichiers</span><span class="p">P_13</span></li>
+  <li class="ch"><span class="t">Chapitre 2 — Conception</span><span class="p">P_C2</span></li>
+  <li class="sub"><span class="t">2.1 Diagramme de classes</span><span class="p">P_21</span></li>
+  <li class="sub"><span class="t">2.2 Description des classes</span><span class="p">P_22</span></li>
+  <li class="sub"><span class="t">2.3 Relations entre les classes</span><span class="p">P_23</span></li>
+  <li class="sub"><span class="t">2.4 L'algorithme de planification</span><span class="p">P_24</span></li>
+  <li class="ch"><span class="t">Chapitre 3 — Réalisation</span><span class="p">P_C3</span></li>
+  <li class="sub"><span class="t">3.1 Le programme principal</span><span class="p">P_31</span></li>
+  <li class="sub"><span class="t">3.2 Scénarios d'utilisation</span><span class="p">P_32</span></li>
+  <li class="sub"><span class="t">3.3 Gestion des erreurs</span><span class="p">P_33</span></li>
+  <li class="sub"><span class="t">3.4 Tests et publication</span><span class="p">P_34</span></li>
+  <li class="ch"><span class="t">Chapitre 4 — Les notions de POO utilisées</span><span class="p">P_C4</span></li>
+  <li class="sub"><span class="t">4.1 Encapsulation</span><span class="p">P_41</span></li>
+  <li class="sub"><span class="t">4.2 Toutes les classes et méthodes</span><span class="p">P_42</span></li>
+  <li class="sub"><span class="t">4.3 Autres notions utilisées</span><span class="p">P_43</span></li>
+  <li class="ch"><span class="t">Conclusion générale</span><span class="p">P_CONCL</span></li>
+  <li class="ch"><span class="t">Références</span><span class="p">P_REF</span></li>
+</ul>
+
+<!-- ====================== INTRODUCTION ====================== -->
+<h2 class="chap"><span>Introduction</span>Introduction générale</h2>
+<p class="chapeau">Un étudiant doit souvent préparer plusieurs examens, rendre des devoirs et respecter des dates limites différentes en même temps. Sans organisation, il révise au hasard et découvre trop tard qu'il n'a plus le temps de tout faire.</p>
+<p>Pour ce mini-projet, j'ai réalisé <b>Smart Study Planner</b>, une application Java en mode console. Elle aide l'étudiant à enregistrer ses matières, ses examens et ses tâches, puis elle lui propose un <b>planning de révision</b> qui respecte le temps dont il dispose chaque jour.</p>
+<p>Le but du projet est d'appliquer les notions du cours de Programmation Orientée Objet : classes et objets, encapsulation, constructeurs, attributs statiques, composition entre classes, collections <code>ArrayList</code> et organisation du code en packages.</p>
+<p>Les grandes fonctionnalités de l'application sont :</p>
+<ul>
+  <li>la gestion des <b>matières</b> (nom, coefficient, difficulté) ;</li>
+  <li>la gestion des <b>examens</b>, avec le tri par date et le nombre de jours restants ;</li>
+  <li>la gestion des <b>tâches</b> académiques, avec des filtres par matière, priorité, état et date limite ;</li>
+  <li>la saisie des <b>disponibilités</b> de l'étudiant et la <b>génération du planning</b> de révision ;</li>
+  <li>le <b>suivi de la progression</b> et un <b>tableau de bord</b> (les deux extensions proposées par l'énoncé).</li>
+</ul>
+<p>Le rapport suit quatre chapitres. Le chapitre 1 présente le sujet et ce qui était demandé. Le chapitre 2 décrit la conception : le diagramme de classes, le rôle de chaque classe et l'algorithme de planification. Le chapitre 3 montre le programme en fonctionnement, avec des captures du vrai programme. Le chapitre 4 explique les notions de POO que j'ai utilisées.</p>
+<div class="encadre"><p><b>Code source :</b> le projet complet est publié sur <a href="LIEN_GITHUB">LIEN_GITHUB</a>. Il se compile en ligne de commande avec <code>javac</code>, sans IDE (voir le fichier <code>README.md</code>).</p></div>
+
+<!-- ====================== CHAPITRE 1 ====================== -->
+<h2 class="chap"><span>Chapitre 1</span>Présentation du projet</h2>
+<p class="chapeau">Ce chapitre présente le sujet du projet, la liste de ce que l'énoncé demandait, et la façon dont j'ai organisé les fichiers.</p>
+
+<h3><span class="num">1.1</span>Contexte et sujet</h3>
+<p>L'énoncé demande une application qui aide un étudiant à organiser son travail universitaire : gérer ses matières, ses examens et ses tâches, puis générer un planning de révision adapté à ses priorités et à son temps disponible. Le cœur du projet est l'<b>algorithme de planification</b>.</p>
+<p>L'énoncé donne un exemple que mon programme doit savoir traiter :</p>
+<table>
+  <thead><tr><th>Matière</th><th>Date de l'examen</th><th>Difficulté</th><th>Coefficient</th></tr></thead>
+  <tbody>
+    <tr><td>Programmation Java</td><td>10 juin</td><td>élevée</td><td>3</td></tr>
+    <tr><td>Bases de données</td><td>13 juin</td><td>moyenne</td><td>2</td></tr>
+    <tr><td>Algorithmique</td><td>15 juin</td><td>élevée</td><td>3</td></tr>
+  </tbody>
+</table>
+<p>L'étudiant dispose de deux heures de révision par jour. Le système doit répartir les séances en tenant compte des échéances, des difficultés et des coefficients, sans dépasser le temps disponible.</p>
+<p>J'ai ajouté quelques éléments qui ne sont pas obligatoires mais qui rendent le programme plus pratique : l'option 8 du menu charge directement l'exemple de l'énoncé, et le programme <code>Tests</code> vérifie automatiquement toutes les fonctionnalités (86 vérifications).</p>
+
+<h3><span class="num">1.2</span>Ce qui était demandé</h3>
+<table>
+  <thead><tr><th style="width:42%">Consigne de l'énoncé</th><th>Dans mon projet</th></tr></thead>
+  <tbody>
+    <tr><td>Ajouter, modifier, supprimer, consulter et rechercher une matière</td><td><span class="check">✓</span> classe <code>GestionMatieres</code> et menu « Matières » ; recherche par nom</td></tr>
+    <tr><td>Chaque matière identifiée de manière unique</td><td><span class="check">✓</span> identifiant généré par un compteur <code>static</code> dans <code>Subject</code></td></tr>
+    <tr><td>Ajouter un examen (date, heure, matière) ; plusieurs examens par matière</td><td><span class="check">✓</span> classe <code>Exam</code> qui contient une <code>DateSimple</code>, une <code>Heure</code> et sa <code>Subject</code></td></tr>
+    <tr><td>Modifier, supprimer, afficher les examens à venir</td><td><span class="check">✓</span> <code>modifierExamen</code>, <code>supprimerExamen</code>, <code>afficherAVenir</code></td></tr>
+    <tr><td>Trier les examens par date</td><td><span class="check">✓</span> <code>trierParDate()</code> : tri par sélection écrit à la main</td></tr>
+    <tr><td>Calculer le nombre de jours restants</td><td><span class="check">✓</span> <code>joursRestants(aujourdhui)</code> dans <code>Exam</code></td></tr>
+    <tr><td>Vérifier la validité des dates</td><td><span class="check">✓</span> <code>estValide()</code> dans <code>DateSimple</code> et <code>Heure</code> (31/04, 29/02 et années bissextiles, examen dans le passé, heure invalide)</td></tr>
+    <tr><td>Tâches : 5 types, identifiant, titre, description, matière, date limite, durée, priorité, état</td><td><span class="check">✓</span> classe <code>Task</code> avec des constantes pour le type, la priorité et l'état</td></tr>
+    <tr><td>Ajouter, modifier, supprimer, rechercher et consulter les tâches</td><td><span class="check">✓</span> classe <code>GestionTaches</code> et menu « Tâches » (11 options)</td></tr>
+    <tr><td>Filtrer par matière, priorité, état et date limite</td><td><span class="check">✓</span> <code>filtrerParMatiere</code>, <code>filtrerParPriorite</code>, <code>filtrerParEtat</code>, <code>filtrerAvantDate</code></td></tr>
+    <tr><td>Définir les disponibilités quotidiennes et le maximum d'heures par jour</td><td><span class="check">✓</span> classe <code>Availability</code> (une plage horaire par jour de la semaine + maximum)</td></tr>
+    <tr><td>Proposer un planning et le consulter par jour ou par semaine</td><td><span class="check">✓</span> <code>StudyPlanner</code> : <code>genererPlanning</code>, <code>afficherPlanningJour</code>, <code>afficherPlanningSemaine</code></td></tr>
+    <tr><td>Algorithme en 6 étapes et score de priorité défini et justifié</td><td><span class="check">✓</span> <code>calculerScore</code> et <code>genererPlanning</code> (voir 2.4)</td></tr>
+    <tr><td>Conflits de planning et tâches plus longues que le temps restant</td><td><span class="check">✓</span> aucun chevauchement (<code>chevauche</code>, <code>verifierPlanning</code>) ; tâches impossibles signalées avec le temps manquant</td></tr>
+    <tr><td>Java SE, POO, collections, packages</td><td><span class="check">✓</span> 17 classes dans 6 packages, <code>ArrayList</code> avec génériques</td></tr>
+    <tr><td>Extension : suivi de la progression</td><td><span class="check">✓</span> classe <code>ProgressTracker</code></td></tr>
+    <tr><td>Extension : tableau de bord</td><td><span class="check">✓</span> classe <code>TableauDeBord</code></td></tr>
+    <tr><td>Livrables : code commenté en packages + rapport</td><td><span class="check">✓</span> chaque classe et chaque méthode a un commentaire en français ; ce rapport</td></tr>
+  </tbody>
+</table>
+
+<h3><span class="num">1.3</span>Organisation des fichiers</h3>
+<p>J'ai mis une classe par fichier et j'ai regroupé les fichiers en packages selon leur rôle, comme on l'a vu dans le support de syntaxe de base (<code>package</code> et <code>import</code>).</p>
+<p>Cette séparation permet de trouver vite une classe : tout ce qui concerne les dates est dans <code>outils</code>, les objets du sujet sont dans <code>modele</code>, les listes dans <code>gestion</code>, et seul <code>Main</code> parle à l'utilisateur à travers les menus.</p>
+<table>
+  <thead><tr><th style="width:36%">Fichier</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><td>src/outils/DateSimple.java</td><td>Une date (jour, mois, année) : validité, comparaison, jours restants, lendemain, jour de la semaine</td></tr>
+    <tr><td>src/outils/Heure.java</td><td>Une heure (heures, minutes) : validité, conversion en minutes, ajout de minutes</td></tr>
+    <tr><td>src/outils/Clavier.java</td><td>Saisies au clavier avec un seul <code>Scanner</code>, qui redemandent la valeur tant qu'elle est invalide</td></tr>
+    <tr><td>src/outils/Texte.java</td><td>Comparaison de deux chaînes caractère par caractère, sans tenir compte des majuscules</td></tr>
+    <tr><td>src/modele/Subject.java</td><td>Une matière</td></tr>
+    <tr><td>src/modele/Exam.java</td><td>Un examen</td></tr>
+    <tr><td>src/modele/Task.java</td><td>Une tâche académique</td></tr>
+    <tr><td>src/modele/StudySession.java</td><td>Une séance de révision planifiée</td></tr>
+    <tr><td>src/modele/Availability.java</td><td>Les disponibilités de l'étudiant pour les 7 jours de la semaine</td></tr>
+    <tr><td>src/gestion/GestionMatieres.java</td><td>La liste des matières et ses opérations</td></tr>
+    <tr><td>src/gestion/GestionExamens.java</td><td>La liste des examens, le tri par date</td></tr>
+    <tr><td>src/gestion/GestionTaches.java</td><td>La liste des tâches et les filtres</td></tr>
+    <tr><td>src/planification/StudyPlanner.java</td><td>Le score de priorité et l'algorithme de planification</td></tr>
+    <tr><td>src/planification/ProgressTracker.java</td><td>Les statistiques de progression</td></tr>
+    <tr><td>src/application/Main.java</td><td>Le programme principal : uniquement des menus et des appels de méthodes</td></tr>
+    <tr><td>src/application/TableauDeBord.java</td><td>La synthèse affichée par l'option 7</td></tr>
+    <tr><td>src/tests/Tests.java</td><td>Un programme principal qui exécute les scénarios de test et affiche OK ou ÉCHEC</td></tr>
+    <tr><td>README.md, entrees_demo.txt</td><td>Les commandes pour compiler et lancer ; des saisies prêtes pour tester les menus</td></tr>
+  </tbody>
+</table>
+
+<!-- ====================== CHAPITRE 2 ====================== -->
+<h2 class="chap"><span>Chapitre 2</span>Conception</h2>
+<p class="chapeau">Avant d'écrire le code, j'ai défini les classes, leurs attributs, leurs méthodes et leurs relations. J'ai gardé les noms de classes proposés par l'énoncé (<code>Subject</code>, <code>Exam</code>, <code>Task</code>, <code>StudySession</code>, <code>Availability</code>, <code>StudyPlanner</code>, <code>ProgressTracker</code>) et j'ai écrit les attributs et les méthodes en français.</p>
+
+<h3><span class="num">2.1</span>Diagramme de classes</h3>
+<figure><img src="captures/diagramme-classes.svg" alt="Diagramme de classes" style="border:none"><figcaption>Figure 1 — Diagramme de classes du Smart Study Planner (les accesseurs get/set ne sont pas tous affichés)</figcaption></figure>
+<p>Chaque rectangle est une classe : son nom en haut, ses attributs au milieu (« - » veut dire <code>private</code>), ses méthodes en bas (« + » veut dire <code>public</code>). Les losanges noirs montrent la composition : par exemple, <code>GestionTaches</code> contient une liste de <code>Task</code>, et chaque <code>Task</code> garde une référence vers sa <code>Subject</code>.</p>
+
+<h3><span class="num">2.2</span>Description des classes</h3>
+<table>
+  <thead><tr><th style="width:17%">Classe</th><th style="width:27%">Attributs</th><th style="width:31%">Méthodes principales</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><td>DateSimple</td><td><code>jour</code>, <code>mois</code>, <code>annee</code></td><td><code>estValide</code>, <code>estAvant</code>, <code>joursJusqua</code>, <code>lendemain</code>, <code>jourDeLaSemaine</code></td><td>Remplace les classes de dates de Java, qui ne sont pas au programme</td></tr>
+    <tr><td>Heure</td><td><code>heures</code>, <code>minutes</code></td><td><code>estValide</code>, <code>enMinutes</code>, <code>ajouterMinutes</code>, <code>enTexte</code></td><td>Représente une heure au format hh:mm</td></tr>
+    <tr><td>Clavier</td><td><code>static sc</code> (Scanner)</td><td><code>lireEntier</code>, <code>lireEntierEntre</code>, <code>lireDate</code>, <code>lireHeure</code></td><td>Saisies validées, partagées par tout le programme</td></tr>
+    <tr><td>Texte</td><td>aucun</td><td><code>memeLettre</code>, <code>sontEgales</code></td><td>Compare deux chaînes avec <code>length()</code> et <code>charAt()</code></td></tr>
+    <tr><td>Subject</td><td><code>id</code>, <code>nom</code>, <code>coefficient</code>, <code>difficulte</code>, <code>static compteur</code></td><td><code>estValide</code>, <code>libelleDifficulte</code>, <code>estEgal</code>, <code>saisir</code>, <code>afficher</code></td><td>Une matière universitaire</td></tr>
+    <tr><td>Exam</td><td><code>id</code>, <code>date</code>, <code>heure</code>, <code>matiere</code>, <code>static compteur</code></td><td><code>joursRestants</code>, <code>estAVenir</code>, <code>estAvant</code>, <code>estValide</code></td><td>Un examen d'une matière</td></tr>
+    <tr><td>Task</td><td><code>id</code>, <code>titre</code>, <code>description</code>, <code>type</code>, <code>matiere</code>, <code>dateLimite</code>, <code>dureeMinutes</code>, <code>priorite</code>, <code>etat</code></td><td><code>estValide</code>, <code>estTerminee</code>, <code>estEnRetard</code>, <code>libelleEtat</code>, <code>libelleType</code></td><td>Une tâche académique (réviser, exercice, exposé, devoir, examen)</td></tr>
+    <tr><td>StudySession</td><td><code>tache</code>, <code>date</code>, <code>heureDebut</code>, <code>dureeMinutes</code></td><td><code>heureFin</code>, <code>chevauche</code>, <code>afficher</code></td><td>Une séance de révision placée dans le planning</td></tr>
+    <tr><td>Availability</td><td><code>debut[7]</code>, <code>fin[7]</code>, <code>disponible[7]</code>, <code>maxMinutesParJour</code></td><td><code>definirJour</code>, <code>minutesDisponibles</code>, <code>estDisponible</code></td><td>Le temps de révision de chaque jour de la semaine</td></tr>
+    <tr><td>GestionMatieres</td><td><code>ArrayList&lt;Subject&gt; matieres</code></td><td><code>ajouterMatiere</code>, <code>modifierMatiere</code>, <code>supprimerMatiere</code>, <code>rechercherParNom</code></td><td>Gère la liste des matières (comme <code>Bibliotheque</code> du TD2)</td></tr>
+    <tr><td>GestionExamens</td><td><code>ArrayList&lt;Exam&gt; examens</code></td><td><code>ajouterExamen</code>, <code>trierParDate</code>, <code>afficherAVenir</code></td><td>Gère la liste des examens</td></tr>
+    <tr><td>GestionTaches</td><td><code>ArrayList&lt;Task&gt; taches</code></td><td><code>ajouterTache</code>, <code>changerEtat</code>, les 4 filtres</td><td>Gère la liste des tâches</td></tr>
+    <tr><td>StudyPlanner</td><td><code>aujourdhui</code>, <code>disponibilites</code>, <code>seances</code>, <code>ordre</code>, <code>nonPlanifiees</code></td><td><code>calculerScore</code>, <code>trierParScore</code>, <code>genererPlanning</code>, <code>verifierPlanning</code></td><td>Génère le planning de révision</td></tr>
+    <tr><td>ProgressTracker</td><td><code>gestionTaches</code>, <code>aujourdhui</code></td><td><code>nbTerminees</code>, <code>nbEnRetard</code>, <code>tauxRealisation</code></td><td>Calcule les statistiques</td></tr>
+    <tr><td>TableauDeBord</td><td>aucun</td><td><code>static afficher(...)</code></td><td>Affiche une synthèse</td></tr>
+    <tr><td>Main</td><td>les objets de l'application (<code>static</code>)</td><td><code>main</code> et un sous-menu par partie</td><td>Programme principal avec les menus</td></tr>
+    <tr><td>Tests</td><td><code>static nbOk</code>, <code>nbEchecs</code></td><td><code>verifier</code> et une méthode par groupe de tests</td><td>Vérifie automatiquement le programme</td></tr>
+  </tbody>
+</table>
+
+<h3><span class="num">2.3</span>Relations entre les classes</h3>
+<p>Le cours présente la <b>composition</b> (ou agrégation) : les objets d'une classe sont les composants d'une autre classe, comme un Cercle composé d'un Point. C'est la seule relation entre classes que j'ai utilisée.</p>
+<table>
+  <thead><tr><th style="width:22%">Relation</th><th style="width:24%">Classes concernées</th><th style="width:17%">Type</th><th>Explication</th></tr></thead>
+  <tbody>
+    <tr><td>Un examen a une date et une heure</td><td><code>Exam</code> → <code>DateSimple</code>, <code>Heure</code></td><td>Composition</td><td>L'examen garde sa propre copie de la date et de l'heure (constructeur par copie)</td></tr>
+    <tr><td>Un examen concerne une matière</td><td><code>Exam</code> → <code>Subject</code></td><td>Agrégation</td><td>L'examen garde une référence vers la matière, qui existe aussi sans lui</td></tr>
+    <tr><td>Une tâche concerne une matière</td><td><code>Task</code> → <code>Subject</code></td><td>Agrégation</td><td>Même principe ; la tâche a aussi sa <code>dateLimite</code> (composition)</td></tr>
+    <tr><td>Une séance travaille une tâche</td><td><code>StudySession</code> → <code>Task</code></td><td>Agrégation</td><td>Une tâche longue peut être découpée en plusieurs séances</td></tr>
+    <tr><td>Les disponibilités ont 7 plages</td><td><code>Availability</code> → <code>Heure</code></td><td>Composition</td><td>Deux tableaux statiques de 7 <code>Heure</code> (début et fin)</td></tr>
+    <tr><td>Les gestions contiennent des listes</td><td><code>GestionMatieres</code>, <code>GestionExamens</code>, <code>GestionTaches</code></td><td>Composition</td><td>Chacune contient une <code>ArrayList</code> d'objets</td></tr>
+    <tr><td>Le planificateur produit des séances</td><td><code>StudyPlanner</code> → <code>StudySession</code></td><td>Composition</td><td>Il crée et garde la liste des séances</td></tr>
+    <tr><td>Le planificateur lit les disponibilités</td><td><code>StudyPlanner</code> → <code>Availability</code></td><td>Agrégation</td><td>Il garde une référence vers les disponibilités saisies par l'étudiant</td></tr>
+  </tbody>
+</table>
+<div class="encadre"><p><b>Pas d'héritage :</b> l'énoncé dit « héritage si nécessaire ». Aucune de mes classes n'est un cas particulier d'une autre, et le chapitre sur l'héritage n'était pas encore traité en cours. Je n'ai donc pas utilisé l'héritage.</p></div>
+
+<h3><span class="num">2.4</span>L'algorithme de planification</h3>
+<p>L'algorithme suit les 6 étapes de l'énoncé. Je l'ai écrit dans la méthode <code>genererPlanning</code> de <code>StudyPlanner</code>.</p>
+<pre>genererPlanning(taches) :
+    // Étape 1 : garder les tâches qui ne sont pas terminées
+    ordre &lt;- toutes les tâches dont l'état n'est pas TERMINEE
+    // Étapes 2 et 3 : calculer le score de chaque tâche, trier par score décroissant
+    trier ordre (tri par sélection)
+    // Étape 4 : placer chaque tâche, du jour courant jusqu'à sa date limite
+    pour chaque tâche t de ordre :
+        reste &lt;- durée de t ; jour &lt;- aujourd'hui
+        tant que reste &gt; 0 et jour &lt;= date limite de t :
+            si l'étudiant est disponible ce jour-là :
+                deja  &lt;- minutes déjà planifiées ce jour-là
+                libre &lt;- min(fin - début de la plage, maximum par jour) - deja   // Étape 5
+                si libre &gt; 0 :
+                    duree &lt;- min(reste, libre)          // la tâche peut être découpée
+                    ajouter la séance (t, jour, début de la plage + deja, duree)
+                    reste &lt;- reste - duree
+            jour &lt;- lendemain(jour)
+        // Étape 6 : signaler les tâches impossibles
+        si reste &gt; 0 : ajouter t aux tâches non planifiées</pre>
+
+<h4>La formule du score</h4>
+<pre>score = 10 × priorité + 5 × difficulté + 4 × coefficient + 30 / (joursRestants + 1)</pre>
+<p>Le calcul se fait en entiers (division entière). <code>joursRestants</code> est le nombre de jours entre aujourd'hui et la date limite de la tâche. S'il est négatif, je le remplace par 0.</p>
+<table>
+  <thead><tr><th style="width:24%">Terme</th><th style="width:22%">Valeurs possibles</th><th>Pourquoi</th></tr></thead>
+  <tbody>
+    <tr><td>10 × priorité</td><td>10, 20 ou 30</td><td>C'est l'étudiant lui-même qui choisit la priorité, je lui donne donc le poids le plus fort.</td></tr>
+    <tr><td>5 × difficulté</td><td>5, 10 ou 15</td><td>Une matière difficile demande plus de travail.</td></tr>
+    <tr><td>4 × coefficient</td><td>4 à 40</td><td>Une matière à fort coefficient compte plus dans la moyenne.</td></tr>
+    <tr><td>30 / (jours + 1)</td><td>30, 15, 10, 7, 6, 5…</td><td>L'urgence : très forte quand l'échéance est proche, puis elle diminue vite. Le « + 1 » évite une division par zéro le jour même.</td></tr>
+  </tbody>
+</table>
+<p>J'ai choisi ces poids pour qu'une tâche dont l'échéance est demain ou aujourd'hui passe avant les autres : son terme d'urgence (15 ou 30 points) peut compenser une différence de priorité ou de coefficient. Une tâche lointaine, elle, est surtout classée par sa priorité, sa difficulté et son coefficient.</p>
+
+<h4>Calcul à la main sur l'exemple de l'énoncé</h4>
+<p>Je prends comme date du jour le <b>05/06/2027</b>. Je crée une tâche « préparer l'examen » de priorité haute (3) par matière, à terminer la veille de l'examen. L'étudiant révise de 18:00 à 21:00, avec au plus 2 heures par jour.</p>
+<table>
+  <thead><tr><th style="width:30%">Tâche</th><th style="width:13%">Limite</th><th style="width:10%">Jours</th><th>Calcul</th><th style="width:9%">Score</th></tr></thead>
+  <tbody>
+    <tr><td>Java (coef 3, difficulté 3), 6 h</td><td>09/06</td><td>4</td><td>30 + 15 + 12 + 30/5 = 30 + 15 + 12 + 6</td><td><b>63</b></td></tr>
+    <tr><td>Algorithmique (coef 3, difficulté 3), 6 h</td><td>14/06</td><td>9</td><td>30 + 15 + 12 + 30/10 = 30 + 15 + 12 + 3</td><td><b>60</b></td></tr>
+    <tr><td>Bases de données (coef 2, difficulté 2), 4 h</td><td>12/06</td><td>7</td><td>30 + 10 + 8 + 30/8 = 30 + 10 + 8 + 3</td><td><b>51</b></td></tr>
+  </tbody>
+</table>
+<p>L'ordre de planification est donc Java, puis Algorithmique, puis Bases de données. Java occupe les 05, 06 et 07/06, Algorithmique les 08, 09 et 10/06, et Bases de données les 11 et 12/06. Chaque jour reçoit exactement 2 heures, et chaque matière est révisée avant son examen (figure 4 et figure 5).</p>
+<div class="encadre"><p><b>Conflits et tâches impossibles :</b> dans une même journée, chaque nouvelle séance commence juste après les séances déjà placées. Deux séances ne peuvent donc pas se chevaucher, et la méthode <code>verifierPlanning()</code> le contrôle en plus. Si une tâche ne tient pas avant sa date limite, elle est signalée avec le temps planifié et le temps manquant.</p></div>
+<pre>public int calculerScore(Task t) {
+    int joursRestants = aujourdhui.joursJusqua(t.getDateLimite());
+    if (joursRestants &lt; 0) {
+        joursRestants = 0;
+    }
+    int score = 10 * t.getPriorite()
+            + 5 * t.getMatiere().getDifficulte()
+            + 4 * t.getMatiere().getCoefficient()
+            + 30 / (joursRestants + 1);
+    return score;
+}</pre>
+
+<!-- ====================== CHAPITRE 3 ====================== -->
+<h2 class="chap"><span>Chapitre 3</span>Réalisation</h2>
+<p class="chapeau">Ce chapitre montre le programme en fonctionnement. Toutes les captures viennent du vrai programme lancé dans la console ; les valeurs tapées au clavier sont en vert.</p>
+
+<h3><span class="num">3.1</span>Le programme principal</h3>
+<p>Au lancement, le programme demande la date du jour (il n'utilise pas l'horloge de l'ordinateur), puis il affiche le menu principal. Le menu est une boucle <code>do … while</code> avec un <code>switch</code>, comme le menu Bibliothèque de l'exercice 4 du TP2.</p>
+<figure style="width:78%;margin-left:auto;margin-right:auto"><img src="captures/01-menu.png" alt="Menu principal"><figcaption>Figure 2 — Saisie de la date du jour et menu principal</figcaption></figure>
+<table>
+  <thead><tr><th style="width:26%">Option du menu</th><th style="width:30%">Méthode appelée</th><th>Ce qu'elle fait</th></tr></thead>
+  <tbody>
+    <tr><td>1. Gestion des matières</td><td><code>menuMatieres()</code></td><td>Ajouter, modifier, supprimer, afficher, rechercher une matière</td></tr>
+    <tr><td>2. Gestion des examens</td><td><code>menuExamens()</code></td><td>Ajouter, modifier, supprimer, afficher triés, afficher ceux à venir avec les jours restants</td></tr>
+    <tr><td>3. Gestion des tâches</td><td><code>menuTaches()</code></td><td>Ajouter, modifier, changer l'état, supprimer, rechercher, filtrer</td></tr>
+    <tr><td>4. Disponibilités</td><td><code>menuDisponibilites()</code></td><td>Saisir la plage de chaque jour et le maximum par jour</td></tr>
+    <tr><td>5. Planning de révision</td><td><code>menuPlanning()</code></td><td>Générer le planning, l'afficher par jour, par semaine ou en entier, voir les tâches impossibles</td></tr>
+    <tr><td>6. Suivi de la progression</td><td><code>afficherProgression()</code></td><td>Tâches terminées, restantes, en retard et taux de réalisation</td></tr>
+    <tr><td>7. Tableau de bord</td><td><code>TableauDeBord.afficher(...)</code></td><td>Synthèse : matières, 3 prochains examens, tâches prioritaires, planning du jour</td></tr>
+    <tr><td>8. Charger l'exemple</td><td><code>chargerExemple()</code></td><td>Crée les 3 matières, les 3 examens et les 3 tâches de l'énoncé, avec 2 h par jour</td></tr>
+    <tr><td>0. Quitter</td><td>fin de la boucle</td><td>Affiche « Au revoir ! »</td></tr>
+  </tbody>
+</table>
+
+<h3><span class="num">3.2</span>Scénarios d'utilisation</h3>
+<h4>Ajouter puis rechercher une matière</h4>
+<p>J'ajoute la matière « Anglais », puis je la recherche en tapant son nom en minuscules : la recherche ne tient pas compte des majuscules. La matière reçoit automatiquement l'identifiant 1.</p>
+<figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/05-matiere.png" alt="Ajout et recherche d'une matière"><figcaption>Figure 3 — Ajout, recherche et affichage d'une matière (les menus réaffichés sont raccourcis en gris)</figcaption></figure>
+<h4>Générer le planning de l'exemple de l'énoncé</h4>
+<p>Avec la date du 05/06/2027, je charge l'exemple (option 8) puis je génère le planning. Le programme affiche l'ordre des tâches avec leur score : on retrouve exactement les scores calculés à la main en 2.4.</p>
+<figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/03-score.png" alt="Génération du planning"><figcaption>Figure 4 — Génération du planning : ordre des tâches et scores</figcaption></figure>
+<p>J'affiche ensuite le planning de la semaine qui commence le 05/06/2027. Chaque jour a une séance de 2 heures, de 18:00 à 20:00.</p>
+<figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/04-semaine.png" alt="Planning de la semaine"><figcaption>Figure 5 — Planning de la semaine</figcaption></figure>
+<h4>Suivre sa progression et consulter le tableau de bord</h4>
+<p>Je marque la tâche de Java comme terminée, puis j'ouvre le suivi de la progression et le tableau de bord.</p>
+<figure style="width:70%;margin-left:auto;margin-right:auto"><img src="captures/10-progression.png" alt="Suivi de la progression"><figcaption>Figure 6 — Suivi de la progression : 1 tâche terminée sur 3, soit 33 %</figcaption></figure>
+<figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/11-tableau-de-bord.png" alt="Tableau de bord"><figcaption>Figure 7 — Tableau de bord</figcaption></figure>
+
+<h3><span class="num">3.3</span>Gestion des erreurs</h3>
+<p>Le programme ne doit jamais accepter une donnée incohérente. Les exceptions (<code>try</code> / <code>catch</code>) ne sont pas au programme du cours : j'ai donc fait les vérifications avec des méthodes qui renvoient un <code>boolean</code>, comme <code>ajoutLivre</code> dans la série de TD2. Pendant la saisie, une boucle <code>do … while</code> redemande la valeur tant qu'elle est invalide.</p>
+<figure style="width:80%;margin-left:auto;margin-right:auto"><img src="captures/06-erreurs-dates.png" alt="Erreurs de saisie"><figcaption>Figure 8 — Saisie d'un texte à la place d'un nombre, puis du 31/04 et du 29/02/2027 : la valeur est redemandée</figcaption></figure>
+<figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/07-refus-matiere.png" alt="Refus d'ajout et de suppression"><figcaption>Figure 9 — Matière en double refusée, suppression d'une matière utilisée refusée</figcaption></figure>
+<figure style="width:85%;margin-left:auto;margin-right:auto"><img src="captures/08-refus-examen.png" alt="Examen dans le passé"><figcaption>Figure 10 — Examen placé dans le passé (01/06/2027 alors qu'on est le 05/06/2027) : ajout refusé</figcaption></figure>
+<p>Le cas le plus important pour l'algorithme est la tâche trop longue. J'ajoute un « Projet Java » de 10 heures à rendre le 07/06/2027 : avec 2 heures par jour, il ne reste que 6 heures avant l'échéance. Le programme le signale, avec le temps planifié et le temps manquant.</p>
+<figure style="width:92%;margin-left:auto;margin-right:auto"><img src="captures/09-impossible.png" alt="Tâches impossibles"><figcaption>Figure 11 — Tâches impossibles à planifier avant leur échéance</figcaption></figure>
+<table>
+  <thead><tr><th style="width:30%">Cas d'erreur</th><th style="width:30%">Méthode qui le détecte</th><th>Message affiché</th></tr></thead>
+  <tbody>
+    <tr><td>Texte au lieu d'un nombre</td><td><code>Clavier.estUnEntier</code></td><td>« Veuillez taper un nombre entier. » puis la question est reposée</td></tr>
+    <tr><td>Nombre hors des bornes</td><td><code>Clavier.lireEntierEntre</code></td><td>« La valeur doit être entre … et … »</td></tr>
+    <tr><td>Date impossible (31/04, 29/02/2027…)</td><td><code>DateSimple.estValide</code></td><td>« Date invalide (jour impossible, mois incorrect ou année hors limites). Recommencez. »</td></tr>
+    <tr><td>Heure invalide (25:00, 10:60)</td><td><code>Heure.estValide</code></td><td>« Heure invalide. Recommencez. »</td></tr>
+    <tr><td>Nom de matière en double</td><td><code>GestionMatieres.ajouterMatiere</code></td><td>« Ajout refusé : une matière porte déjà ce nom… »</td></tr>
+    <tr><td>Suppression d'une matière utilisée</td><td><code>utiliseMatiere</code> (examens et tâches)</td><td>« Suppression refusée : des examens ou des tâches utilisent cette matière. »</td></tr>
+    <tr><td>Examen dans le passé</td><td><code>Exam.estValide</code></td><td>« Ajout refusé : la date de l'examen est dans le passé. »</td></tr>
+    <tr><td>Tâche dont la date limite est passée</td><td><code>GestionTaches.ajouterTache</code></td><td>« Ajout refusé : la date limite est dans le passé. »</td></tr>
+    <tr><td>Plage horaire à l'envers</td><td><code>Availability.definirJour</code></td><td>« L'heure de fin doit être après l'heure de début. »</td></tr>
+    <tr><td>Tâche trop longue pour le temps restant</td><td><code>StudyPlanner.genererPlanning</code></td><td>« ATTENTION : tâches impossibles à planifier… planifié …, manquant … »</td></tr>
+  </tbody>
+</table>
+
+<h3><span class="num">3.4</span>Tests et publication</h3>
+<p>JUnit n'a pas été vu en cours. J'ai donc écrit une classe <code>Tests</code> avec un <code>main</code> qui exécute des scénarios et affiche <b>OK</b> ou <b>ÉCHEC</b> pour chacun, grâce à une méthode <code>verifier(nom, condition)</code>. Le programme fait 86 vérifications, et toutes donnent OK.</p>
+<table>
+  <thead><tr><th style="width:24%">Groupe de tests</th><th>Ce qui est vérifié</th></tr></thead>
+  <tbody>
+    <tr><td>Dates</td><td>29/02/2028 valide, 29/02/2027 et 31/04 invalides, jours restants avec changement de mois et d'année, lendemain, jour de la semaine</td></tr>
+    <tr><td>Heures</td><td>24:00 et 10:60 invalides, 18:00 + 90 minutes = 19:30, format hh:mm</td></tr>
+    <tr><td>Matières</td><td>nom en double et coefficient négatif refusés, recherche, modification, suppression</td></tr>
+    <tr><td>Examens</td><td>examen dans le passé refusé, tri par date de 4 examens ajoutés dans le désordre, jours restants</td></tr>
+    <tr><td>Tâches</td><td>durée négative refusée, filtres par matière, priorité, état et date limite</td></tr>
+    <tr><td>Scénario de l'énoncé</td><td>scores 63 / 60 / 51, aucun jour au-delà de 120 minutes, aucune séance après la date limite, aucun chevauchement</td></tr>
+    <tr><td>Tâche impossible</td><td>10 h en 3 jours de 2 h : signalée avec 6 h planifiées et 4 h manquantes</td></tr>
+    <tr><td>Progression</td><td>tâches terminées, restantes, en retard et taux de 33 %</td></tr>
+  </tbody>
+</table>
+<figure style="width:66%;margin-left:auto;margin-right:auto"><img src="captures/12-tests-debut.png" alt="Début des tests"><figcaption>Figure 12 — Début du programme de tests : dates et heures</figcaption></figure>
+<figure style="width:66%;margin-left:auto;margin-right:auto"><img src="captures/13-tests-scenario.png" alt="Tests du scénario"><figcaption>Figure 13 — Tests du scénario de l'énoncé, de la tâche impossible et de la progression : 86 OK, 0 ÉCHEC</figcaption></figure>
+<p>J'ai aussi testé les menus en redirigeant un fichier de saisies (<code>entrees_demo.txt</code>) vers le programme, et j'ai vérifié que le projet compile sans erreur ni avertissement avec <code>javac</code>.</p>
+<h4>Publication du code</h4>
+<p>J'ai publié le code sur GitHub en suivant ces étapes :</p>
+<ol>
+  <li><code>git init</code> dans le dossier du projet, avec un fichier <code>.gitignore</code> qui exclut le dossier <code>bin/</code> (les fichiers <code>.class</code> compilés) ;</li>
+  <li><code>git add</code> puis <code>git commit</code> pour enregistrer une première version ;</li>
+  <li>connexion à mon compte avec <code>gh auth login</code> (GitHub CLI) ;</li>
+  <li><code>gh repo create</code> pour créer le dépôt public et envoyer le code (<code>push</code>) : <a href="LIEN_GITHUB">LIEN_GITHUB</a>.</li>
+</ol>
+
+<!-- ====================== CHAPITRE 4 ====================== -->
+<h2 class="chap"><span>Chapitre 4</span>Les notions de POO utilisées</h2>
+<p class="chapeau">Ce chapitre reprend les notions du cours que j'ai utilisées dans le code. Je n'ai utilisé ni l'héritage ni le polymorphisme : ces notions ne sont pas encore traitées dans le cours, et aucune de mes classes n'en avait besoin.</p>
+
+<h3><span class="num">4.1</span>Encapsulation</h3>
+<p>L'encapsulation interdit d'agir directement sur les données d'un objet : on passe par ses méthodes. Dans toutes mes classes, les attributs sont <code>private</code> et les méthodes sont <code>public</code>.</p>
+<table>
+  <thead><tr><th style="width:18%">Classe</th><th style="width:36%">Attributs privés</th><th>Accesseurs</th></tr></thead>
+  <tbody>
+    <tr><td>DateSimple</td><td><code>jour</code>, <code>mois</code>, <code>annee</code></td><td><code>getJour()</code>, <code>getMois()</code>, <code>getAnnee()</code>, <code>setJour()</code>, <code>setMois()</code>, <code>setAnnee()</code></td></tr>
+    <tr><td>Heure</td><td><code>heures</code>, <code>minutes</code></td><td><code>getHeures()</code>, <code>getMinutes()</code>, <code>setHeures()</code>, <code>setMinutes()</code></td></tr>
+    <tr><td>Subject</td><td><code>id</code>, <code>nom</code>, <code>coefficient</code>, <code>difficulte</code>, <code>compteur</code></td><td><code>getId()</code>, <code>getNom()</code>, <code>getCoefficient()</code>, <code>getDifficulte()</code> et les <code>set</code> sauf pour <code>id</code></td></tr>
+    <tr><td>Exam</td><td><code>id</code>, <code>date</code>, <code>heure</code>, <code>matiere</code>, <code>compteur</code></td><td><code>getId()</code>, <code>getDate()</code>, <code>getHeure()</code>, <code>getMatiere()</code>, <code>setDate()</code>, <code>setHeure()</code>, <code>setMatiere()</code></td></tr>
+    <tr><td>Task</td><td><code>id</code>, <code>titre</code>, <code>description</code>, <code>type</code>, <code>matiere</code>, <code>dateLimite</code>, <code>dureeMinutes</code>, <code>priorite</code>, <code>etat</code>, <code>compteur</code></td><td>un <code>get</code> pour chaque attribut, un <code>set</code> pour chacun sauf <code>id</code></td></tr>
+    <tr><td>StudySession</td><td><code>tache</code>, <code>date</code>, <code>heureDebut</code>, <code>dureeMinutes</code></td><td><code>getTache()</code>, <code>getDate()</code>, <code>getHeureDebut()</code>, <code>getDureeMinutes()</code> et les <code>set</code></td></tr>
+    <tr><td>Availability</td><td><code>debut</code>, <code>fin</code>, <code>disponible</code>, <code>maxMinutesParJour</code></td><td><code>getDebut(jour)</code>, <code>getFin(jour)</code>, <code>getMaxMinutesParJour()</code>, <code>setMaxMinutesParJour()</code></td></tr>
+    <tr><td>Gestion…</td><td>la liste (<code>matieres</code>, <code>examens</code>, <code>taches</code>)</td><td><code>taille()</code> et <code>getMatiere(i)</code> / <code>getExamen(i)</code> / <code>getTache(i)</code>, comme <code>size()</code> dans <code>Bibliotheque</code></td></tr>
+  </tbody>
+</table>
+<p>Les classes de gestion ne donnent pas leur <code>ArrayList</code> à l'extérieur : on ne peut ajouter un objet qu'en passant par <code>ajouterMatiere</code>, <code>ajouterExamen</code> ou <code>ajouterTache</code>, qui vérifient d'abord les données.</p>
+<pre>public boolean ajouterMatiere(Subject s) {
+    if (!s.estValide()) {
+        return false;
+    }
+    if (rechercherParNom(s.getNom()) != null) {
+        return false;   // nom en double
+    }
+    matieres.add(s);
+    return true;
+}</pre>
+<div class="encadre"><p><b>À retenir :</b> grâce à l'encapsulation, une matière ne peut jamais avoir un coefficient négatif ou un nom déjà utilisé, car aucune autre classe ne peut modifier sa liste directement.</p></div>
+
+<h3><span class="num">4.2</span>Toutes les classes et méthodes</h3>
+<table>
+  <thead><tr><th style="width:15%">Classe</th><th style="width:33%">Méthode</th><th style="width:16%">Type</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><td>DateSimple</td><td><code>DateSimple()</code>, <code>DateSimple(j, m, a)</code>, <code>DateSimple(d)</code></td><td>constructeurs</td><td>non paramétré (01/01/2000), paramétré, par copie</td></tr>
+    <tr><td>DateSimple</td><td><code>estBissextile(a)</code>, <code>nbJoursDuMois(m, a)</code>, <code>nomJour(numero)</code></td><td>statiques</td><td>année bissextile, nombre de jours d'un mois, nom d'un jour</td></tr>
+    <tr><td>DateSimple</td><td><code>estValide()</code>, <code>estAvant(d)</code>, <code>estEgale(d)</code>, <code>copier(d)</code></td><td>méthodes</td><td>validité, comparaison et copie (comme <code>comparer</code> et <code>copier</code> de <code>Point</code>)</td></tr>
+    <tr><td>DateSimple</td><td><code>nombreDeJoursDepuisOrigine()</code>, <code>joursJusqua(d)</code>, <code>lendemain()</code>, <code>jourDeLaSemaine()</code></td><td>méthodes</td><td>numéro du jour depuis le 01/01/1900, écart en jours, jour suivant, jour de la semaine</td></tr>
+    <tr><td>DateSimple</td><td><code>enTexte()</code>, <code>saisir()</code>, <code>afficher()</code></td><td>méthodes</td><td>format jj/mm/aaaa, saisie validée, affichage</td></tr>
+    <tr><td>Heure</td><td><code>Heure()</code>, <code>Heure(h, m)</code>, <code>Heure(h)</code></td><td>constructeurs</td><td>00:00, paramétré, par copie</td></tr>
+    <tr><td>Heure</td><td><code>estValide()</code>, <code>enMinutes()</code>, <code>ajouterMinutes(m)</code>, <code>estAvant(h)</code>, <code>estEgale(h)</code>, <code>copier(h)</code></td><td>méthodes</td><td>validité, conversion en minutes, calcul d'une nouvelle heure, comparaison, copie</td></tr>
+    <tr><td>Heure</td><td><code>dureeEnTexte(duree)</code></td><td>statique</td><td>affiche une durée en minutes au format 2h30</td></tr>
+    <tr><td>Heure</td><td><code>enTexte()</code>, <code>saisir()</code>, <code>afficher()</code></td><td>méthodes</td><td>format hh:mm, saisie validée, affichage</td></tr>
+    <tr><td>Clavier</td><td><code>lireChaine</code>, <code>lireChaineNonVide</code>, <code>lireEntier</code>, <code>lireEntierEntre</code>, <code>lireDate</code>, <code>lireHeure</code></td><td>statiques</td><td>saisies validées avec un seul <code>Scanner</code></td></tr>
+    <tr><td>Clavier</td><td><code>estUnEntier(ch)</code>, <code>convertirEnEntier(ch)</code></td><td>statiques</td><td>vérifie et convertit un nombre chiffre par chiffre avec <code>charAt</code></td></tr>
+    <tr><td>Texte</td><td><code>memeLettre(c1, c2)</code>, <code>sontEgales(ch1, ch2)</code></td><td>statiques</td><td>compare deux caractères, puis deux chaînes, sans tenir compte des majuscules</td></tr>
+    <tr><td>Subject</td><td><code>Subject()</code>, <code>Subject(nom, coef, diff)</code>, <code>Subject(s)</code></td><td>constructeurs</td><td>le constructeur paramétré incrémente le compteur et donne l'identifiant</td></tr>
+    <tr><td>Subject</td><td><code>getId()</code> … <code>setDifficulte()</code></td><td>accesseurs</td><td>lecture et modification des attributs</td></tr>
+    <tr><td>Subject</td><td><code>libelleDifficulte(d)</code> et <code>libelleDifficulte()</code></td><td>statique + surcharge</td><td>« faible », « moyenne » ou « élevée »</td></tr>
+    <tr><td>Subject</td><td><code>estValide()</code>, <code>estEgal(s)</code>, <code>saisir()</code>, <code>afficher()</code></td><td>méthodes</td><td>cohérence, même identifiant, saisie, affichage</td></tr>
+    <tr><td>Exam</td><td><code>Exam()</code>, <code>Exam(date, heure, matiere)</code>, <code>Exam(e)</code></td><td>constructeurs</td><td>l'examen garde une copie de sa date et de son heure</td></tr>
+    <tr><td>Exam</td><td><code>getId()</code> … <code>setMatiere()</code></td><td>accesseurs</td><td>lecture et modification</td></tr>
+    <tr><td>Exam</td><td><code>joursRestants(auj)</code>, <code>estAVenir(auj)</code>, <code>estAvant(e)</code>, <code>estValide(auj)</code></td><td>méthodes</td><td>jours avant l'examen, examen à venir, comparaison pour le tri, cohérence</td></tr>
+    <tr><td>Exam</td><td><code>afficher()</code> et <code>afficher(auj)</code></td><td>surcharge</td><td>affichage simple, ou avec les jours restants</td></tr>
+    <tr><td>Task</td><td><code>Task()</code>, <code>Task(titre, …, priorite)</code>, <code>Task(t)</code></td><td>constructeurs</td><td>une nouvelle tâche est « à faire »</td></tr>
+    <tr><td>Task</td><td><code>getId()</code> … <code>setEtat()</code></td><td>accesseurs</td><td>lecture et modification des 9 attributs</td></tr>
+    <tr><td>Task</td><td><code>libelleEtat</code>, <code>libellePriorite</code>, <code>libelleType</code> (avec et sans paramètre)</td><td>statique + surcharge</td><td>texte de l'état, de la priorité et du type</td></tr>
+    <tr><td>Task</td><td><code>estValide()</code>, <code>estTerminee()</code>, <code>estEnRetard(auj)</code>, <code>estEgal(t)</code>, <code>saisir()</code>, <code>afficher()</code></td><td>méthodes</td><td>cohérence, état, retard, comparaison, saisie, affichage</td></tr>
+    <tr><td>StudySession</td><td><code>StudySession()</code>, <code>StudySession(t, d, h, duree)</code>, <code>StudySession(s)</code></td><td>constructeurs</td><td>création d'une séance</td></tr>
+    <tr><td>StudySession</td><td><code>getTache()</code> … <code>setDureeMinutes()</code></td><td>accesseurs</td><td>lecture et modification</td></tr>
+    <tr><td>StudySession</td><td><code>heureFin()</code>, <code>chevauche(s)</code>, <code>afficher()</code></td><td>méthodes</td><td>heure de fin, test de chevauchement, affichage</td></tr>
+    <tr><td>Availability</td><td><code>Availability()</code>, <code>Availability(debut, fin, max)</code>, <code>Availability(a)</code></td><td>constructeurs</td><td>aucun jour, même plage tous les jours, copie</td></tr>
+    <tr><td>Availability</td><td><code>getDebut(jour)</code>, <code>getFin(jour)</code>, <code>getMaxMinutesParJour()</code>, <code>setMaxMinutesParJour(max)</code></td><td>accesseurs</td><td>lecture des plages, lecture et modification du maximum</td></tr>
+    <tr><td>Availability</td><td><code>definirJour</code>, <code>retirerJour</code>, <code>estDisponible</code>, <code>minutesDisponibles</code>, <code>saisir</code>, <code>afficher</code></td><td>méthodes</td><td>gestion des plages et du temps utilisable chaque jour</td></tr>
+    <tr><td>GestionMatieres</td><td><code>GestionMatieres()</code></td><td>constructeur</td><td>crée la liste vide</td></tr>
+    <tr><td>GestionMatieres</td><td><code>taille</code>, <code>getMatiere</code>, <code>ajouterMatiere</code>, <code>rechercherParNom</code>, <code>rechercherParId</code>, <code>modifierMatiere</code>, <code>supprimerMatiere</code>, <code>afficher</code></td><td>méthodes</td><td>opérations sur la liste des matières</td></tr>
+    <tr><td>GestionExamens</td><td><code>GestionExamens()</code></td><td>constructeur</td><td>crée la liste vide</td></tr>
+    <tr><td>GestionExamens</td><td><code>taille</code>, <code>getExamen</code>, <code>ajouterExamen</code>, <code>rechercherParId</code>, <code>modifierExamen</code>, <code>supprimerExamen</code>, <code>utiliseMatiere</code>, <code>trierParDate</code>, <code>afficher</code>, <code>afficherAVenir</code>, <code>afficherProchains</code></td><td>méthodes</td><td>opérations sur la liste des examens et tri par sélection</td></tr>
+    <tr><td>GestionTaches</td><td><code>GestionTaches()</code></td><td>constructeur</td><td>crée la liste vide</td></tr>
+    <tr><td>GestionTaches</td><td><code>taille</code>, <code>getTache</code>, <code>ajouterTache</code>, <code>rechercherParId</code>, <code>rechercherParTitre</code>, <code>modifierTache</code>, <code>changerEtat</code>, <code>supprimerTache</code>, <code>utiliseMatiere</code>, <code>afficher</code></td><td>méthodes</td><td>opérations sur la liste des tâches</td></tr>
+    <tr><td>GestionTaches</td><td><code>filtrerParMatiere</code>, <code>filtrerParPriorite</code>, <code>filtrerParEtat</code>, <code>filtrerAvantDate</code></td><td>méthodes</td><td>renvoient une nouvelle <code>ArrayList&lt;Task&gt;</code> avec les tâches choisies</td></tr>
+    <tr><td>GestionTaches</td><td><code>afficherListe(liste)</code></td><td>statique</td><td>affiche le résultat d'un filtre</td></tr>
+    <tr><td>StudyPlanner</td><td><code>StudyPlanner(auj, dispo)</code>, <code>StudyPlanner()</code></td><td>constructeurs</td><td>paramétré, et non paramétré avec <code>this(...)</code></td></tr>
+    <tr><td>StudyPlanner</td><td><code>getAujourdhui</code>, <code>setAujourdhui</code>, <code>getDisponibilites</code>, <code>setDisponibilites</code>, <code>nbSeances</code>, <code>getSeance</code>, <code>nbNonPlanifiees</code>, <code>getNonPlanifiee</code></td><td>accesseurs</td><td>lecture des résultats du planning</td></tr>
+    <tr><td>StudyPlanner</td><td><code>calculerScore(t)</code>, <code>trierParScore(liste)</code>, <code>genererPlanning(gt)</code></td><td>méthodes</td><td>cœur de l'algorithme (étapes 1 à 6)</td></tr>
+    <tr><td>StudyPlanner</td><td><code>minutesPlanifieesLeJour(d)</code>, <code>minutesPlanifieesPour(t)</code>, <code>verifierPlanning()</code></td><td>méthodes</td><td>calculs sur les séances et contrôle des contraintes</td></tr>
+    <tr><td>StudyPlanner</td><td><code>afficherClassement</code>, <code>afficherPlanningJour</code>, <code>afficherPlanningSemaine</code>, <code>afficherPlanningComplet</code>, <code>afficherNonPlanifiees</code></td><td>méthodes</td><td>affichages du planning</td></tr>
+    <tr><td>ProgressTracker</td><td><code>ProgressTracker(gt, auj)</code></td><td>constructeur</td><td>paramétré</td></tr>
+    <tr><td>ProgressTracker</td><td><code>nbTerminees</code>, <code>nbRestantes</code>, <code>nbEnRetard</code>, <code>tauxRealisation</code>, <code>afficher</code></td><td>méthodes</td><td>statistiques de progression</td></tr>
+    <tr><td>TableauDeBord</td><td><code>afficher(gm, ge, gt, planner, auj)</code></td><td>statique</td><td>synthèse texte</td></tr>
+    <tr><td>Main</td><td><code>main</code>, <code>menuMatieres</code>, <code>menuExamens</code>, <code>menuTaches</code>, <code>menuDisponibilites</code>, <code>menuPlanning</code> et 26 méthodes d'action (<code>ajouterMatiere</code>, <code>filtrerParEtat</code>, <code>chargerExemple</code>…)</td><td>statiques</td><td>menus et appels des méthodes des autres classes</td></tr>
+    <tr><td>Tests</td><td><code>main</code>, <code>verifier</code>, <code>testsDates</code>, <code>testsHeures</code>, <code>testsMatieres</code>, <code>testsExamens</code>, <code>testsTaches</code>, <code>testScenarioEnonce</code>, <code>testTacheImpossible</code>, <code>testProgression</code></td><td>statiques</td><td>scénarios de test</td></tr>
+  </tbody>
+</table>
+
+<h3><span class="num">4.3</span>Autres notions utilisées</h3>
+<table>
+  <thead><tr><th style="width:25%">Famille</th><th>Éléments utilisés dans le projet</th></tr></thead>
+  <tbody>
+    <tr><td>Constructeurs</td><td>non paramétré, paramétré et <b>par copie</b> dans toutes les classes du modèle et des outils ; <code>this(...)</code> pour appeler un autre constructeur, par exemple <code>public Heure() { this(0, 0); }</code></td></tr>
+    <tr><td>Surcharge</td><td><code>afficher()</code> et <code>afficher(DateSimple)</code> dans <code>Exam</code> ; <code>libelleEtat()</code> et <code>libelleEtat(int)</code> dans <code>Task</code> ; 3 constructeurs dans chaque classe du modèle et des outils <code>DateSimple</code> et <code>Heure</code></td></tr>
+    <tr><td><code>this</code></td><td>pour distinguer l'attribut du paramètre, par exemple <code>this.nom = nom;</code></td></tr>
+    <tr><td><code>static</code></td><td>compteurs d'identifiants dans <code>Subject</code>, <code>Exam</code> et <code>Task</code> (comme le compteur <code>npi</code> de la classe <code>Point</code>) ; méthodes de <code>Clavier</code>, <code>Texte</code> et <code>Main</code></td></tr>
+    <tr><td>Constantes <code>final</code></td><td><code>public static final int</code> à la place d'un type énuméré : <code>Task.A_FAIRE = 1</code>, <code>Task.EN_COURS = 2</code>, <code>Task.TERMINEE = 3</code>, priorités, types, difficultés, <code>Availability.NB_JOURS = 7</code></td></tr>
+    <tr><td>Collections</td><td><code>ArrayList&lt;T&gt;</code> avec génériques : <code>add</code>, <code>get</code>, <code>set</code>, <code>remove</code>, <code>size</code>, <code>isEmpty</code>, <code>contains</code>, <code>clear</code> ; parcours avec une boucle <code>for</code> et un indice</td></tr>
+    <tr><td>Tableaux statiques</td><td><code>Heure[] debut</code>, <code>Heure[] fin</code> et <code>boolean[] disponible</code> de 7 cases dans <code>Availability</code> ; tableau initialisé des noms de jours dans <code>DateSimple</code></td></tr>
+    <tr><td>Tris écrits à la main</td><td>tri par sélection des examens par date (<code>trierParDate</code>) et des tâches par score décroissant (<code>trierParScore</code>)</td></tr>
+    <tr><td>Chaînes</td><td><code>length()</code>, <code>charAt()</code> et la concaténation avec <code>+</code></td></tr>
+    <tr><td>Saisie et affichage</td><td><code>Scanner</code> avec <code>nextLine()</code> ; <code>System.out.println</code> et <code>System.out.print</code></td></tr>
+    <tr><td>Structures de contrôle</td><td><code>if</code> / <code>else</code>, <code>switch</code> / <code>case</code> / <code>break</code>, <code>for</code>, <code>while</code>, <code>do … while</code></td></tr>
+    <tr><td>Packages</td><td>6 packages (<code>outils</code>, <code>modele</code>, <code>gestion</code>, <code>planification</code>, <code>application</code>, <code>tests</code>) avec <code>package</code> et <code>import</code></td></tr>
+    <tr><td>Références</td><td><code>null</code> quand une recherche ne trouve rien (comme <code>getLivre</code> du TP2) ; comparaison de références avec <code>==</code> dans les tests</td></tr>
+  </tbody>
+</table>
+<pre>public void trierParDate() {
+    for (int i = 0; i &lt; examens.size() - 1; i++) {
+        int posMin = i;
+        for (int j = i + 1; j &lt; examens.size(); j++) {
+            if (examens.get(j).estAvant(examens.get(posMin))) {
+                posMin = j;
+            }
+        }
+        if (posMin != i) {
+            Exam temp = examens.get(i);
+            examens.set(i, examens.get(posMin));
+            examens.set(posMin, temp);
+        }
+    }
+}</pre>
+
+<!-- ====================== CONCLUSION ====================== -->
+<h2 class="chap"><span>Bilan</span>Conclusion générale</h2>
+<p class="chapeau">J'ai réalisé une application Java complète qui gère les matières, les examens et les tâches d'un étudiant, et qui génère un planning de révision respectant son temps disponible. Toutes les fonctionnalités de l'énoncé et les deux extensions proposées sont faites, et les 86 tests passent.</p>
+<h4>Ce que j'ai appris</h4>
+<ul>
+  <li>Découper un problème en classes qui ont chacune un seul rôle, et les relier par composition.</li>
+  <li>Écrire mes propres classes <code>DateSimple</code> et <code>Heure</code>, avec les années bissextiles et le calcul du jour de la semaine.</li>
+  <li>Utiliser <code>ArrayList</code> avec les génériques à la place des tableaux de taille fixe.</li>
+  <li>Écrire un algorithme de planification et le vérifier par des tests, sans JUnit.</li>
+</ul>
+<h4>Ce qui a été difficile</h4>
+<ul>
+  <li>Le calcul des dates : passer d'un mois à l'autre, d'une année à l'autre, et gérer le 29 février.</li>
+  <li>L'algorithme : éviter les chevauchements de séances et ne jamais dépasser le maximum quotidien.</li>
+  <li>Rester dans le niveau du cours : sans exceptions, j'ai dû vérifier chaque saisie avec des méthodes qui renvoient un <code>boolean</code>.</li>
+</ul>
+<h4>Améliorations possibles</h4>
+<ul>
+  <li>Répartir les matières de façon alternée (par exemple 1 h de Java et 1 h d'Algorithmique le même jour), alors que mon algorithme remplit d'abord les jours les plus proches.</li>
+  <li>Sauvegarder les données dans un fichier, pour les retrouver au prochain lancement.</li>
+  <li>Permettre plusieurs plages horaires dans la même journée.</li>
+  <li>Ajouter une interface graphique.</li>
+</ul>
+
+<!-- ====================== RÉFÉRENCES ====================== -->
+<h2 class="chap"><span>Sources</span>Références</h2>
+<h4>Supports du module de Programmation Orientée Objet (ISG Tunis)</h4>
+<ul>
+  <li>Énoncé du projet : <i>Smart Study Planner — Application intelligente de planification des études</i>, 2026-2027.</li>
+  <li>Support de cours : <i>Quelques éléments de base du langage Java</i>.</li>
+  <li>Support de cours : <i>2. Classes &amp; Objets</i> (classe Point, constructeurs, surcharge, <code>this</code>, propriétés statiques, composition).</li>
+  <li>Support de cours : <i>3. Tableaux vs Collections d'objets dans Java</i> (<code>ArrayList</code>, <code>HashSet</code>, génériques).</li>
+  <li>Séries de TD 1, 2 et 3 (TD 2 : Livre et Bibliothèque, Etudiant et UneClasse ; TD 3 : EnsembleStr, Rationnel).</li>
+  <li>Séries de TP 1 et 2 (TP 2 : classe Mot, Point, Triangle, menu Bibliothèque).</li>
+</ul>
+<h4>Outils</h4>
+<ul>
+  <li>Microsoft Build of OpenJDK 21 : compilation avec <code>javac</code> et exécution avec <code>java</code>, en ligne de commande.</li>
+  <li>Git et GitHub (GitHub CLI) pour publier le code.</li>
+  <li>Microsoft Edge pour imprimer ce rapport en PDF.</li>
+</ul>
+<h4>Utilisation de l'IA générative</h4>
+<p>J'ai utilisé un assistant d'IA (Claude, dans Claude Code) pour m'aider à concevoir les classes, écrire le code, les tests et ce rapport. Je lui ai donné les supports du cours et des TD/TP, et je lui ai demandé de rester strictement dans le niveau du cours. J'ai ensuite fait vérifier le code ligne par ligne pour retirer ce qui n'était pas au programme (par exemple <code>equals</code> sur les chaînes, remplacé par la classe <code>Texte</code>). J'ai relu et compris chaque classe pour pouvoir l'expliquer à la soutenance. Exemple de prompt :</p>
+<div class="encadre"><p>« Je dois réaliser le projet Smart Study Planner en Java. Tu dois rester STRICTEMENT dans le niveau du cours : je dois pouvoir expliquer chaque ligne pendant la soutenance. Utilise des classes comme Point ou Livre/Bibliotheque, des attributs private, des constructeurs non paramétré, paramétré et par copie, des méthodes saisir() et afficher(), et un menu au clavier avec Scanner. Commence par me montrer la conception et attends que je valide avant d'écrire le code. »</p></div>
+
+</body>
+</html>

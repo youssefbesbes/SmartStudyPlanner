@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1040" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="fl" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#0F52BA" stroke-width="1.6"/></marker><marker id="lo" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="18" markerHeight="11" orient="auto-start-reverse"><path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#04122B"/></marker></defs>
+<rect width="1480" height="1040" fill="#ffffff"/>
+<rect x="8" y="36" width="935" height="190" rx="6" fill="#f3f7fc" stroke="#b8c7da" stroke-dasharray="5 4"/>
+<text x="18" y="53" font-size="12" font-weight="700" fill="#0077BE" letter-spacing="1">package application / tests</text>
+<rect x="8" y="266" width="868" height="200" rx="6" fill="#f3f7fc" stroke="#b8c7da" stroke-dasharray="5 4"/>
+<text x="18" y="283" font-size="12" font-weight="700" fill="#0077BE" letter-spacing="1">package gestion</text>
+<rect x="878" y="266" width="594" height="200" rx="6" fill="#f3f7fc" stroke="#b8c7da" stroke-dasharray="5 4"/>
+<text x="888" y="283" font-size="12" font-weight="700" fill="#0077BE" letter-spacing="1">package planification</text>
+<rect x="8" y="526" width="1464" height="290" rx="6" fill="#f3f7fc" stroke="#b8c7da" stroke-dasharray="5 4"/>
+<text x="18" y="543" font-size="12" font-weight="700" fill="#0077BE" letter-spacing="1">package modele</text>
+<rect x="8" y="846" width="1464" height="150" rx="6" fill="#f3f7fc" stroke="#b8c7da" stroke-dasharray="5 4"/>
+<text x="18" y="863" font-size="12" font-weight="700" fill="#0077BE" letter-spacing="1">package outils</text>
+<rect x="20" y="70" width="300" height="141.5" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="20" y="70" width="300" height="24" fill="#04122B"/>
+<text x="170.0" y="87" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Main</text>
+<text x="27" y="107" font-size="11" fill="#14233c" font-family="Consolas, monospace">- static aujourdhui : DateSimple</text>
+<text x="27" y="121.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- static gestionMatieres, gestionExamens,</text>
+<text x="27" y="136.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">  gestionTaches, disponibilites, planner</text>
+<line x1="20" y1="143.5" x2="320" y2="143.5" stroke="#04122B" stroke-width="1"/>
+<text x="27" y="157.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static main(args)</text>
+<text x="27" y="172.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static menuMatieres(), menuExamens(),</text>
+<text x="27" y="186.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">  menuTaches(), menuPlanning() ...</text>
+<text x="27" y="201.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static chargerExemple()</text>
+<rect x="350" y="70" width="300" height="69.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="350" y="70" width="300" height="24" fill="#04122B"/>
+<text x="500.0" y="87" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">TableauDeBord</text>
+<text x="357" y="107" font-size="11" fill="#14233c" font-family="Consolas, monospace">(aucun attribut)</text>
+<line x1="350" y1="114.5" x2="650" y2="114.5" stroke="#04122B" stroke-width="1"/>
+<text x="357" y="128.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static afficher(gm, ge, gt, planner, auj)</text>
+<rect x="680" y="70" width="250" height="83.5" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="680" y="70" width="250" height="24" fill="#04122B"/>
+<text x="805.0" y="87" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Tests</text>
+<text x="687" y="107" font-size="11" fill="#14233c" font-family="Consolas, monospace">- static nbOk, nbEchecs : int</text>
+<line x1="680" y1="114.5" x2="930" y2="114.5" stroke="#04122B" stroke-width="1"/>
+<text x="687" y="128.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static verifier(nom, condition)</text>
+<text x="687" y="143.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static main(args)</text>
+<rect x="310" y="300" width="262" height="127.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="310" y="300" width="262" height="24" fill="#04122B"/>
+<text x="441.0" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">GestionMatieres</text>
+<text x="317" y="337" font-size="11" fill="#14233c" font-family="Consolas, monospace">- matieres : ArrayList&lt;Subject&gt;</text>
+<line x1="310" y1="344.5" x2="572" y2="344.5" stroke="#04122B" stroke-width="1"/>
+<text x="317" y="358.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ ajouterMatiere(s) : boolean</text>
+<text x="317" y="373.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ modifierMatiere(...) : boolean</text>
+<text x="317" y="387.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ supprimerMatiere(id) : boolean</text>
+<text x="317" y="402.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ rechercherParNom(nom) : Subject</text>
+<text x="317" y="416.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ afficher()</text>
+<rect x="20" y="300" width="262" height="127.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="20" y="300" width="262" height="24" fill="#04122B"/>
+<text x="151.0" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">GestionExamens</text>
+<text x="27" y="337" font-size="11" fill="#14233c" font-family="Consolas, monospace">- examens : ArrayList&lt;Exam&gt;</text>
+<line x1="20" y1="344.5" x2="282" y2="344.5" stroke="#04122B" stroke-width="1"/>
+<text x="27" y="358.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ ajouterExamen(e, auj) : boolean</text>
+<text x="27" y="373.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ modifierExamen(...) : boolean</text>
+<text x="27" y="387.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ supprimerExamen(id) : boolean</text>
+<text x="27" y="402.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ trierParDate()</text>
+<text x="27" y="416.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ afficherAVenir(auj)</text>
+<rect x="600" y="300" width="262" height="127.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="600" y="300" width="262" height="24" fill="#04122B"/>
+<text x="731.0" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">GestionTaches</text>
+<text x="607" y="337" font-size="11" fill="#14233c" font-family="Consolas, monospace">- taches : ArrayList&lt;Task&gt;</text>
+<line x1="600" y1="344.5" x2="862" y2="344.5" stroke="#04122B" stroke-width="1"/>
+<text x="607" y="358.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ ajouterTache(t, auj) : boolean</text>
+<text x="607" y="373.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ modifierTache(...) / changerEtat(id, e)</text>
+<text x="607" y="387.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ filtrerParMatiere(s) / ParPriorite(p)</text>
+<text x="607" y="402.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ filtrerParEtat(e) / AvantDate(d)</text>
+<text x="607" y="416.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ rechercherParTitre(titre)</text>
+<rect x="890" y="300" width="290" height="170.5" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="890" y="300" width="290" height="24" fill="#04122B"/>
+<text x="1035.0" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">StudyPlanner</text>
+<text x="897" y="337" font-size="11" fill="#14233c" font-family="Consolas, monospace">- aujourdhui : DateSimple</text>
+<text x="897" y="351.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- disponibilites : Availability</text>
+<text x="897" y="366.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- seances : ArrayList&lt;StudySession&gt;</text>
+<text x="897" y="380.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- ordre, nonPlanifiees : ArrayList&lt;Task&gt;</text>
+<line x1="890" y1="388.0" x2="1180" y2="388.0" stroke="#04122B" stroke-width="1"/>
+<text x="897" y="402.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ calculerScore(t) : int</text>
+<text x="897" y="416.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ trierParScore(liste)</text>
+<text x="897" y="431.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ genererPlanning(gt)</text>
+<text x="897" y="445.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ verifierPlanning() : boolean</text>
+<text x="897" y="460.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ afficherPlanningJour(d) / Semaine(d)</text>
+<rect x="1210" y="300" width="250" height="127.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="1210" y="300" width="250" height="24" fill="#04122B"/>
+<text x="1335.0" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">ProgressTracker</text>
+<text x="1217" y="337" font-size="11" fill="#14233c" font-family="Consolas, monospace">- gestionTaches : GestionTaches</text>
+<text x="1217" y="351.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- aujourdhui : DateSimple</text>
+<line x1="1210" y1="359.0" x2="1460" y2="359.0" stroke="#04122B" stroke-width="1"/>
+<text x="1217" y="373.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ nbTerminees() / nbRestantes()</text>
+<text x="1217" y="387.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ nbEnRetard() : int</text>
+<text x="1217" y="402.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ tauxRealisation() : int</text>
+<text x="1217" y="416.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ afficher()</text>
+<rect x="20" y="560" width="262" height="185.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="20" y="560" width="262" height="24" fill="#04122B"/>
+<text x="151.0" y="577" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Exam</text>
+<text x="27" y="597" font-size="11" fill="#14233c" font-family="Consolas, monospace">- static compteur : int</text>
+<text x="27" y="611.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- id : int</text>
+<text x="27" y="626.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- date : DateSimple</text>
+<text x="27" y="640.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- heure : Heure</text>
+<text x="27" y="655.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- matiere : Subject</text>
+<line x1="20" y1="662.5" x2="282" y2="662.5" stroke="#04122B" stroke-width="1"/>
+<text x="27" y="676.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ joursRestants(auj) : int</text>
+<text x="27" y="691.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estAVenir(auj) : boolean</text>
+<text x="27" y="705.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estAvant(e) : boolean</text>
+<text x="27" y="720.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estValide(auj) : boolean</text>
+<text x="27" y="734.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ afficher() / afficher(auj)</text>
+<rect x="310" y="560" width="262" height="156.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="310" y="560" width="262" height="24" fill="#04122B"/>
+<text x="441.0" y="577" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Subject</text>
+<text x="317" y="597" font-size="11" fill="#14233c" font-family="Consolas, monospace">+ FAIBLE = 1, MOYENNE = 2, ELEVEE = 3</text>
+<text x="317" y="611.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- static compteur : int</text>
+<text x="317" y="626.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- id, coefficient, difficulte : int</text>
+<text x="317" y="640.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- nom : String</text>
+<line x1="310" y1="648.0" x2="572" y2="648.0" stroke="#04122B" stroke-width="1"/>
+<text x="317" y="662.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estValide() : boolean</text>
+<text x="317" y="676.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ libelleDifficulte() : String</text>
+<text x="317" y="691.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estEgal(s) : boolean</text>
+<text x="317" y="705.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ saisir() / afficher()</text>
+<rect x="600" y="560" width="262" height="199.5" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="600" y="560" width="262" height="24" fill="#04122B"/>
+<text x="731.0" y="577" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Task</text>
+<text x="607" y="597" font-size="11" fill="#14233c" font-family="Consolas, monospace">+ A_FAIRE, EN_COURS, TERMINEE ...</text>
+<text x="607" y="611.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- static compteur : int</text>
+<text x="607" y="626.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- id, type, dureeMinutes,</text>
+<text x="607" y="640.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">  priorite, etat : int</text>
+<text x="607" y="655.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- titre, description : String</text>
+<text x="607" y="669.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- matiere : Subject</text>
+<text x="607" y="684.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- dateLimite : DateSimple</text>
+<line x1="600" y1="691.5" x2="862" y2="691.5" stroke="#04122B" stroke-width="1"/>
+<text x="607" y="705.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estValide() / estTerminee()</text>
+<text x="607" y="720.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estEnRetard(auj) : boolean</text>
+<text x="607" y="734.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ libelleEtat() / libelleType()</text>
+<text x="607" y="749.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ saisir() / afficher()</text>
+<rect x="890" y="560" width="290" height="141.5" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="890" y="560" width="290" height="24" fill="#04122B"/>
+<text x="1035.0" y="577" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">StudySession</text>
+<text x="897" y="597" font-size="11" fill="#14233c" font-family="Consolas, monospace">- tache : Task</text>
+<text x="897" y="611.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- date : DateSimple</text>
+<text x="897" y="626.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- heureDebut : Heure</text>
+<text x="897" y="640.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- dureeMinutes : int</text>
+<line x1="890" y1="648.0" x2="1180" y2="648.0" stroke="#04122B" stroke-width="1"/>
+<text x="897" y="662.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ heureFin() : Heure</text>
+<text x="897" y="676.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ chevauche(s) : boolean</text>
+<text x="897" y="691.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ afficher()</text>
+<rect x="1210" y="560" width="250" height="141.5" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="1210" y="560" width="250" height="24" fill="#04122B"/>
+<text x="1335.0" y="577" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Availability</text>
+<text x="1217" y="597" font-size="11" fill="#14233c" font-family="Consolas, monospace">- debut, fin : Heure[7]</text>
+<text x="1217" y="611.5" font-size="11" fill="#14233c" font-family="Consolas, monospace">- disponible : boolean[7]</text>
+<text x="1217" y="626.0" font-size="11" fill="#14233c" font-family="Consolas, monospace">- maxMinutesParJour : int</text>
+<line x1="1210" y1="633.5" x2="1460" y2="633.5" stroke="#04122B" stroke-width="1"/>
+<text x="1217" y="647.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ definirJour(i, h1, h2) : boolean</text>
+<text x="1217" y="662.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ minutesDisponibles(i) : int</text>
+<text x="1217" y="676.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estDisponible(i) : boolean</text>
+<text x="1217" y="691.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ saisir() / afficher()</text>
+<rect x="160" y="880" width="290" height="127.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="160" y="880" width="290" height="24" fill="#04122B"/>
+<text x="305.0" y="897" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">DateSimple</text>
+<text x="167" y="917" font-size="11" fill="#14233c" font-family="Consolas, monospace">- jour, mois, annee : int</text>
+<line x1="160" y1="924.5" x2="450" y2="924.5" stroke="#04122B" stroke-width="1"/>
+<text x="167" y="938.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estValide() / static estBissextile(a)</text>
+<text x="167" y="953.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estAvant(d) / estEgale(d)</text>
+<text x="167" y="967.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ nombreDeJoursDepuisOrigine()</text>
+<text x="167" y="982.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ joursJusqua(d) / lendemain()</text>
+<text x="167" y="996.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ jourDeLaSemaine() : int</text>
+<rect x="600" y="880" width="262" height="112.5" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="600" y="880" width="262" height="24" fill="#04122B"/>
+<text x="731.0" y="897" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Heure</text>
+<text x="607" y="917" font-size="11" fill="#14233c" font-family="Consolas, monospace">- heures, minutes : int</text>
+<line x1="600" y1="924.5" x2="862" y2="924.5" stroke="#04122B" stroke-width="1"/>
+<text x="607" y="938.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estValide() / enMinutes()</text>
+<text x="607" y="953.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ ajouterMinutes(m) : Heure</text>
+<text x="607" y="967.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ estAvant(h) / estEgale(h)</text>
+<text x="607" y="982.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ enTexte() : String</text>
+<rect x="920" y="880" width="270" height="98.0" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="920" y="880" width="270" height="24" fill="#04122B"/>
+<text x="1055.0" y="897" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Clavier</text>
+<text x="927" y="917" font-size="11" fill="#14233c" font-family="Consolas, monospace">- static sc : Scanner</text>
+<line x1="920" y1="924.5" x2="1190" y2="924.5" stroke="#04122B" stroke-width="1"/>
+<text x="927" y="938.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static lireEntier(msg) : int</text>
+<text x="927" y="953.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static lireEntierEntre(msg, min, max)</text>
+<text x="927" y="967.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static lireDate(msg) / lireHeure(msg)</text>
+<rect x="1220" y="880" width="240" height="83.5" fill="#ffffff" stroke="#04122B" stroke-width="1.3"/>
+<rect x="1220" y="880" width="240" height="24" fill="#04122B"/>
+<text x="1340.0" y="897" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Texte</text>
+<text x="1227" y="917" font-size="11" fill="#14233c" font-family="Consolas, monospace">(aucun attribut)</text>
+<line x1="1220" y1="924.5" x2="1460" y2="924.5" stroke="#04122B" stroke-width="1"/>
+<text x="1227" y="938.5" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static memeLettre(c1, c2)</text>
+<text x="1227" y="953.0" font-size="11" fill="#0b3d8c" font-family="Consolas, monospace">+ static sontEgales(ch1, ch2)</text>
+<path d="M441.0,427.0 L441.0,510 L441.0,510 L441.0,560" fill="none" stroke="#04122B" stroke-width="1.4" marker-start="url(#lo)"/>
+<text x="446.0" y="554" font-size="11" fill="#04122B">0..*</text>
+<path d="M151.0,427.0 L151.0,498 L151.0,498 L151.0,560" fill="none" stroke="#04122B" stroke-width="1.4" marker-start="url(#lo)"/>
+<text x="156.0" y="554" font-size="11" fill="#04122B">0..*</text>
+<path d="M731.0,427.0 L731.0,510 L731.0,510 L731.0,560" fill="none" stroke="#04122B" stroke-width="1.4" marker-start="url(#lo)"/>
+<text x="736.0" y="554" font-size="11" fill="#04122B">0..*</text>
+<path d="M1035.0,470.5 L1035.0,515.25 L1035.0,515.25 L1035.0,560" fill="none" stroke="#04122B" stroke-width="1.4" marker-start="url(#lo)"/>
+<text x="1040.0" y="554" font-size="11" fill="#04122B">0..*</text>
+<path d="M1135.0,470.5 L1135.0,498 L1295.0,498 L1295.0,560" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#fl)"/>
+<text x="1300.0" y="554" font-size="11" fill="#04122B">1</text>
+<path d="M282,600 L296.0,600 L296.0,600 L310,600" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#fl)"/>
+<text x="284" y="595" font-size="11" fill="#04122B">1</text>
+<path d="M600,600 L586.0,600 L586.0,600 L572,600" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#fl)"/>
+<text x="576" y="595" font-size="11" fill="#04122B">1</text>
+<path d="M890,600 L876.0,600 L876.0,600 L862,600" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#fl)"/>
+<text x="866" y="595" font-size="11" fill="#04122B">1</text>
+<path d="M110.0,211.5 L110.0,255.75 L151.0,255.75 L151.0,300" fill="none" stroke="#0F52BA" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fl)"/>
+<path d="M170.0,211.5 L170.0,255.75 L441.0,255.75 L441.0,300" fill="none" stroke="#0F52BA" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fl)"/>
+<path d="M230.0,211.5 L230.0,255.75 L691.0,255.75 L691.0,300" fill="none" stroke="#0F52BA" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fl)"/>
+<path d="M560.0,139.0 L560.0,248 L955.0,248 L955.0,300" fill="none" stroke="#0F52BA" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fl)"/>
+<path d="M1335,300 L1335,292 L820,292 L820,300" fill="none" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#fl)"/>
+<text x="826" y="297" font-size="11" fill="#04122B">1</text>
+<text x="470" y="862" font-size="11.5" fill="#33465f" font-style="italic">DateSimple et Heure : composants de Exam, Task, StudySession et Availability (composition). Clavier et Texte : utilisés pour la saisie et la comparaison de chaînes.</text>
+<rect x="980" y="105" width="490" height="96" rx="6" fill="#ffffff" stroke="#b8c7da"/>
+<text x="992" y="125" font-size="12" font-weight="700" fill="#04122B">Légende</text>
+<path d="M994,145 L1050,145" stroke="#04122B" stroke-width="1.4" marker-start="url(#lo)"/>
+<text x="1060" y="149" font-size="11.5" fill="#14233c">composition : l'objet contient l'autre (ou une liste)</text>
+<path d="M994,167 L1050,167" stroke="#0F52BA" stroke-width="1.4" marker-end="url(#fl)"/>
+<text x="1060" y="171" font-size="11.5" fill="#14233c">association : l'objet garde une référence vers l'autre</text>
+<path d="M994,189 L1050,189" stroke="#0F52BA" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#fl)"/>
+<text x="1060" y="193" font-size="11.5" fill="#14233c">utilisation : appelle les méthodes de l'autre classe</text>
+</svg>
