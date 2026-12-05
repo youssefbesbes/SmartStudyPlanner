@@ -13,7 +13,7 @@
 - Année universitaire 2026-2027
 - Enseignants : Mme Hadhemi Achour, M. Walid Bayounes, Mme Eya Ben Dhief
 - **Étudiant** : Youssef BESBES — groupe 2LNBC6
-- **Autres membres du groupe** : [À COMPLÉTER s'il y en a]
+- **Autre membre du groupe** : Yassine AOUADI
 - Date de remise : [DATE]
 
 ---

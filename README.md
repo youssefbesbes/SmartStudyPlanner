@@ -2,6 +2,8 @@
 
 Projet de Programmation Orientée Objet (Java SE) — 2e année Licence Business Computing, ISG Tunis, 2026-2027.
 
+Réalisé par **Youssef BESBES** (2LNBC6) et **Yassine AOUADI**.
+
 Application console qui gère les matières, les examens et les tâches d'un étudiant,
 puis génère un planning de révision qui respecte ses disponibilités.
 
